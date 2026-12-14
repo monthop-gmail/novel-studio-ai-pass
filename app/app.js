@@ -105,6 +105,19 @@ const veoSec = () => (audioMode() === 'veo' ? 8 : project.scene_sec || 5);
 const shotOf = (scene) => shotOverride[scene.id] || scene.shot || 'face';
 const refUrl = (c) => (c && c.ref ? (/^(https?:|\/)/.test(c.ref) ? c.ref : project._base + c.ref) : null);
 
+// ตัวหนังสือในภาพ: ห้ามทุกฉาก ยกเว้นฉากที่กำหนดคำไว้ใน scene.text (AI วาดคำที่ไม่ได้กำหนดเป็นตัวอักษรมั่ว)
+function textRule(scene, video) {
+  const words = scene.text || [];
+  if (!words.length) {
+    return video
+      ? 'No text appears at any moment: holograms and screens show only icons, shapes, charts and pictures — no letters, numbers or characters of any language, no subtitles, no captions, no logos, no watermark.'
+      : 'No text anywhere: holograms and screens show only icons, shapes, charts and pictures — no letters, numbers or characters of any language (Thai, English or invented), no subtitles, no logos, no watermark.';
+  }
+  const list = words.map((w) => `"${w}"`).join(', ');
+  return `The ONLY text allowed${video ? ' at any moment' : ' in the image'} is these exact English words, spelled exactly like this, in clean bold sans-serif glowing 3D letters: ${list}. ` +
+    'No other words, letters, numbers or characters of any language (no Thai, no invented letters), no subtitles, no captions, no logos, no watermark.';
+}
+
 function framePrompt(scene) {
   const people = castOf(scene).filter((c) => c.kind !== 'place');
   const places = castOf(scene).filter((c) => c.kind === 'place');
@@ -117,7 +130,7 @@ function framePrompt(scene) {
     ...places.map((c) => `Setting: ${c.prompt}`),
     people.some((c) => c.ref) ? 'Use the attached reference image(s): keep the face, hairstyle, glasses and costume exactly the same as the reference.' : '',
     `Style: ${project.style}.`,
-    'No text anywhere: holograms and screens show only icons, shapes, charts and pictures — no letters, numbers or characters of any language (Thai, English or invented), no subtitles, no logos, no watermark.'
+    textRule(scene, false)
   ].filter(Boolean).join('\n');
 }
 
@@ -138,7 +151,7 @@ function videoPrompt(scene) {
     speak && hasPerson ? voice : '',
     speak ? 'Audio: only the presenter\'s voice plus soft ambient sound effects. No other voices, no music with lyrics.'
           : 'Audio: soft ambient sound effects only, no voice, no dialogue, no music with lyrics.',
-    'No text appears at any moment: holograms and screens show only icons, shapes, charts and pictures — no letters, numbers or characters of any language, no subtitles, no captions, no logos, no watermark.',
+    textRule(scene, true),
     `Style: ${project.style}.`
   ].filter(Boolean).join('\n');
 }
@@ -193,6 +206,7 @@ function renderScene() {
     el('div', { class: 'field' }, el('div', { class: 'k' }, 'บทบรรยาย / ซับไตเติล'), el('div', { class: 'say' }, s.say || ''),
       dur > sec ? el('div', { class: 'warn-line' }, `⚠️ อ่านจริงราว ${dur} วินาที ยาวกว่าฉาก ${sec} วินาที — ตอนรวมคลิปฉากนี้จะถูกยืดตามเสียง หรือตัดบทให้สั้นลง`) : null),
     s.pronunciation ? field('คำอ่าน', s.pronunciation) : null,
+    s.text && s.text.length ? field('ตัวหนังสือที่ให้มีในภาพ (ฉากนี้เท่านั้น)', s.text.join(' · ')) : null,
     field('เสียงประกอบ (SFX)', s.sfx),
     s.gfx ? field('กราฟิกตอนตัดต่อ', s.gfx) : null,
     isStudent() ? null : el('div', { class: 'field' }, el('div', { class: 'k' }, 'สถานะ (บันทึกในเครื่องนี้)'), statusSelect(s)),
@@ -221,7 +235,8 @@ function renderScene() {
     promptBox('① ภาพเฟรมแรก (Nano Banana)', framePrompt(s), 'prompt ภาพ', fileName(s, 'nanobanana')),
     promptBox('② วิดีโอ (Veo)', videoPrompt(s), 'prompt วิดีโอ', fileName(s, 'veo')),
     el('div', { class: 'check' }, el('div', { class: 'k field' }, 'เช็กก่อนส่ง'),
-      ['หน้า ทรงผม แว่น และชุด ตรงกับภาพต้นแบบ', 'ไม่มีตัวหนังสือ ซับ หรือลายน้ำในวิดีโอ',
+      ['หน้า ทรงผม แว่น และชุด ตรงกับภาพต้นแบบ',
+       s.text && s.text.length ? `ตัวหนังสือสะกดถูก มีแค่ ${s.text.join(' · ')} ไม่มีคำอื่นหรือตัวอักษรมั่ว` : 'ไม่มีตัวหนังสือ ซับ หรือลายน้ำในวิดีโอ',
        audioMode() === 'veo' ? 'ครูพูดครบประโยค เสียงคล้ายคลิปของฉากก่อน ๆ' : 'ตัวละครไม่ได้พูด (เสียงบรรยายใส่ทีหลัง)',
        'ยาวอย่างน้อย ' + veoSec() + ' วินาที', 'ตั้งชื่อไฟล์ถูกต้อง']
         .map((t) => el('label', {}, el('input', { type: 'checkbox' }), ' ' + t))));

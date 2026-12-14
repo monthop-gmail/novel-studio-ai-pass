@@ -177,11 +177,17 @@
       "sfx": "[เสียงพิมพ์คีย์บอร์ดโฮโลแกรมรัวเร็ว + เสียงปิ๊งใสๆ เมื่อข้อความกลายเป็นภาพ]",
       "gfx": "กล่องข้อความ Prompt เรืองแสง ขยายตัวอักษรคำว่า 'Prompt' และ 'Text' ด้วยสีเหลืองนีออน",
       "pronunciation": "Prompt อ่านว่า พรอมต์ | Text อ่านว่า เท็กซ์",
-      "action": "Glowing abstract 3D symbols and icon shapes float in mid-air around him and instantly morph into vivid 3D visual objects (a city, a robot, a flower), showing that complex prompts become pictures.",
-      "broll": "Close-up of a floating holographic panel where glowing abstract shapes and icons assemble themselves into a detailed 3D object, the teacher's hand guiding it.",
+      "action": "Glowing 3D words float crisply in mid-air and orbit around him, then morph into vivid 3D visual objects (a city, a robot, a flower), showing that a text prompt becomes a picture.",
+      "broll": "Close-up of the glowing 3D words orbiting past the camera in sharp focus, one of them dissolving into a detailed 3D object, the teacher's hand guiding it.",
       "cast": [
         "teacher",
         "studio"
+      ],
+      "text": [
+        "PROMPT",
+        "TEXT",
+        "3D",
+        "Nano Banana"
       ]
     },
     {
