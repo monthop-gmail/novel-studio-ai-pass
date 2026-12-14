@@ -168,7 +168,7 @@ def sub_events(text, start, end, maxlen):
     return ev
 
 
-def write_ass(path, events, cards, tops=()):
+def write_ass(path, events, cards, tops=(), asks=()):
     vertical = H > W
     size, mv, maxlen = (64, 520, 22) if vertical else (60, 70, 40)
     L = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "", "[V4+ Styles]",
@@ -176,11 +176,14 @@ def write_ass(path, events, cards, tops=()):
          "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
          f"Style: Sub,Sarabun SemiBold,{size},&H00FFFFFF,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,4,2,2,80,80,{mv},1",
          f"Style: Top,Sarabun Bold,{size + 14},&H00FFFFFF,&H000000FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,5,2,8,80,80,{int(H * (0.16 if vertical else 0.08))},1",
+         f"Style: Ask,Sarabun Bold,{size + 10},&H0000E6FF,&H000000FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,80,80,{int(H * 0.22)},1",
          "Style: Card,Sarabun SemiBold,60,&H00C0C0C0,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,80,80,0,1",
          "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     for s, e, text in events:
         for a, b, t in sub_events(text, s, e, maxlen):
             L.append(f"Dialogue: 0,{ts(a)},{ts(b)},Sub,,0,0,0,,{t}")
+    for s, e, text in asks:
+        L.append(f"Dialogue: 3,{ts(s)},{ts(e)},Ask,,0,0,0,," + "\\N".join(split_lines(text, maxlen - 6)[:3]))
     for s, e, text in tops:
         lines = split_lines(text.replace("{", "(").replace("}", ")"), maxlen - 6)[:3]
         L.append(f"Dialogue: 2,{ts(s)},{ts(e)},Top,,0,0,0,," + "\\N".join(lines))
@@ -195,7 +198,7 @@ def main():
         sys.exit("--voice clip ใช้คู่กับ --tts หรือ --narration ไม่ได้ (เลือกเสียงอย่างใดอย่างหนึ่ง)")
     voices = narration_per_scene()
     single = A.narration if A.narration and os.path.isfile(A.narration) else None
-    parts, events, cards, tops, t = [], [], [], [], 0.0
+    parts, events, cards, tops, asks, t = [], [], [], [], [], 0.0
     missing = []
     print(f"{PID}: {len(P['scenes'])} ฉาก · {W}×{H} · คลิปจาก {os.path.relpath(CLIPS, ROOT)}")
     for s in P["scenes"]:
@@ -238,7 +241,7 @@ def main():
         if cl.get("onscreen"):
             tops.append((t + 0.1, t + sec, cl["onscreen"]))
         if cl.get("question"):
-            cards.append((t + 0.4, t + sec, cl["question"]))
+            asks.append((t + 0.4, t + sec, cl["question"]))
         print(f"  ปิดท้าย {sec:4.1f}s")
         t += sec
     total = t
@@ -264,9 +267,9 @@ def main():
                 f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SR},aformat=channel_layouts=stereo[a]")
 
     vf = "null"
-    if events or cards or tops:
+    if events or cards or tops or asks:
         ass = os.path.join(WORK, "subs.ass")
-        write_ass(ass, events, cards, tops)
+        write_ass(ass, events, cards, tops, asks)
         if not os.path.isdir(A.fonts):
             sys.exit(f"ไม่พบโฟลเดอร์ฟอนต์ {A.fonts} — รัน tools/get_fonts.sh หรือใส่ --fonts")
         vf = f"ass={ass}:fontsdir={A.fonts}"
