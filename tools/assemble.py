@@ -203,7 +203,7 @@ def main():
         vdur = probe(voices[sid]) if sid in voices else 0
         base = float(s.get("sec", SEC))  # ฉากกำหนดความยาวเองได้ เช่น hook 3 วินาที
         sec = max(base, vdur + 0.6) if voices else base
-        if A.voice == "clip" and clip:
+        if A.voice == "clip" and clip and s.get("say", "").strip():
             sec = min(probe(clip) or SEC, A.max_clip_sec)  # ฉากยาวเท่าคลิป ไม่ยืด ไม่ตัดเสียงพูด
         part = os.path.join(WORK, f"{sid}.mp4")
         render_scene(clip, part, sec, voice=A.voice == "clip", silent=not s.get("say", "").strip())
