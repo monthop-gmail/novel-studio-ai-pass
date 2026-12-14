@@ -24,7 +24,7 @@
         "ผมสีดอกเลามัดรวบสูงแบบดั้งเดิม (topknot hair with jade hairpin)"
       ],
       "prompt": "an elderly wise Chinese scholar in his late 60s, with a long grey flowing beard, thoughtful grey eyes with age lines, serene and quiet expression, wearing dark teal blue scholar robes with traditional belt, hair tied in high topknot",
-      "ref": null
+      "ref": "ref_confucius.png"
     },
     {
       "id": "yanhui",
@@ -38,7 +38,7 @@
         "กิริยาเอื้ออารี นอบน้อม พึงพอใจในชีวิตที่เรียบง่าย"
       ],
       "prompt": "an earnest young Chinese disciple in his early 20s, clean-shaven with handsome rustic features, humble and focused expression, wearing simple brown cotton tunic, hair tied in a neat small bun",
-      "ref": null
+      "ref": "ref_yanhui.png"
     },
     {
       "id": "village",
@@ -51,7 +51,7 @@
         "โทนสีส้มอิฐของกองไฟและสีเขียวใบไผ่ด้านหลัง ผสมสัดส่วนแสงแบบสว่างเป็นจุดๆ (Chiaroscuro lighting)"
       ],
       "prompt": "Inside a humble ancient Chinese village courtyard with earthen houses, thatched roof cottages, surround by a lush green bamboo forest, soft fog, smoking clay pot on an earthen open stove, dynamic volumetric cinematic light",
-      "ref": null
+      "ref": "ref_village.png"
     }
   ],
   "continuity": [

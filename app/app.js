@@ -129,6 +129,7 @@ function framePrompt(scene) {
     ...people.map((c) => `${c.name}: ${c.prompt}`),
     ...places.map((c) => `Setting: ${c.prompt}`),
     people.some((c) => c.ref) ? 'Use the attached reference image(s): keep the face, hairstyle, facial hair, accessories and costume exactly the same as the reference.' : '',
+    places.some((c) => c.ref) ? 'Use the attached setting reference image: keep the same buildings, materials, props and atmosphere (the camera angle may change).' : '',
     `Style: ${project.style}.`,
     textRule(scene, false)
   ].filter(Boolean).join('\n');
@@ -246,9 +247,11 @@ function renderScene() {
     audioMode() === 'veo' ? el('div', { class: 'warn-line' }, 'Veo แนบเสียงต้นแบบไม่ได้ เสียงแต่ละคลิปจะคล้ายกันจากคำบรรยายเสียงเท่านั้น ถ้าเสียงต่างมาก ให้สร้างใหม่แล้วเลือกคลิปที่เสียงใกล้คลิปแรกที่สุด') : null,
     el('ol', { class: 'steps' },
       el('li', {}, 'ภาพต้นแบบตัวละคร: ',
-        refs.length && refs.every((c) => c.ref)
-          ? refs.map((c) => el('a', { href: refUrl(c), download: '', target: '_blank' }, `ดาวน์โหลด ${c.name}`))
-          : el('span', { class: 'warn-line' }, 'ยังไม่มี — ครูต้องทำภาพต้นแบบก่อน (แท็บ "ตัวละครและฉากหลัก")')),
+        refs.some((c) => !c.ref)
+          ? el('span', { class: 'warn-line' }, 'ยังไม่มี — ครูต้องทำภาพต้นแบบก่อน (แท็บ "ตัวละครและฉากหลัก")')
+          : castOf(s).some((c) => c.ref)
+            ? castOf(s).filter((c) => c.ref).map((c) => el('a', { href: refUrl(c), download: '', target: '_blank' }, `ดาวน์โหลด ${c.name}`))
+            : 'ฉากนี้ไม่มีตัวละครหรือฉากหลักที่ต้องแนบ'),
       el('li', {}, 'เปิด Gemini Enterprise → แนบภาพต้นแบบ → วาง prompt ภาพเฟรมแรก (Nano Banana)'),
       el('li', {}, 'แนบภาพเฟรมแรกที่ได้ → วาง prompt วิดีโอ (Veo)'),
       el('li', {}, 'ตั้งชื่อไฟล์ตามที่กำหนด แล้วส่ง: ', project.submit ? el('b', {}, project.submit) : 'ตามช่องทางที่ครูกำหนด')),
