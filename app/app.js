@@ -162,7 +162,7 @@ function speechLines(scene, shot, hasPerson, speak, voice) {
   if (narrator) {
     return [quiet,
       'Spoken language: THAI (ภาษาไทย) only. Do not speak English or any other language, and do not make up words.',
-      `Off-screen narrator voice-over reads this Thai sentence exactly, word for word, clearly and unhurried, then stays silent until the shot ends: "${scene.say}"`,
+      `Off-screen narrator voice-over reads this Thai sentence exactly, word for word, clearly at a natural moderate pace, then stays silent until the shot ends: "${scene.say}"`,
       scene.pronunciation ? `Pronunciation guide: ${scene.pronunciation}` : '', voice,
       'Audio: only the narrator\'s voice plus soft ambient sound effects. No other voices, no music with lyrics.'];
   }
