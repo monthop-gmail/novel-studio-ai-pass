@@ -14,6 +14,7 @@
 !/projects/
 /projects/*
 !/projects/scifi-teacher/
+!/projects/confucius-yanhui/
 __pycache__/
 *.pyc
 *.mp4

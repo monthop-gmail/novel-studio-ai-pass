@@ -111,7 +111,7 @@ function textRule(scene, video) {
   if (!words.length) {
     return video
       ? 'No text appears at any moment: any screens, signs, papers or surfaces show only shapes and pictures — no letters, numbers or characters of any language, no subtitles, no captions, no logos, no watermark.'
-      : 'No text anywhere: holograms and screens show only icons, shapes, charts and pictures — no letters, numbers or characters of any language (Thai, English or invented), no subtitles, no logos, no watermark.';
+      : 'No text anywhere: any screens, signs, papers or surfaces show only shapes and pictures — no letters, numbers or characters of any language (Thai, English or invented), no subtitles, no logos, no watermark.';
   }
   const list = words.map((w) => `"${w}"`).join(', ');
   return `The ONLY text allowed${video ? ' at any moment' : ' in the image'} is these exact English words, spelled exactly like this, in clean bold sans-serif glowing 3D letters: ${list}. ` +
@@ -128,7 +128,7 @@ function framePrompt(scene) {
     shot === 'broll' ? scene.broll : scene.action,
     ...people.map((c) => `${c.name}: ${c.prompt}`),
     ...places.map((c) => `Setting: ${c.prompt}`),
-    people.some((c) => c.ref) ? 'Use the attached reference image(s): keep the face, hairstyle, glasses and costume exactly the same as the reference.' : '',
+    people.some((c) => c.ref) ? 'Use the attached reference image(s): keep the face, hairstyle, facial hair, accessories and costume exactly the same as the reference.' : '',
     `Style: ${project.style}.`,
     textRule(scene, false)
   ].filter(Boolean).join('\n');
@@ -179,7 +179,7 @@ function refSheetPrompt(c) {
   return [
     `Create a character reference sheet, aspect ratio 16:9, plain neutral studio background.`,
     `${c.name}: ${c.prompt}`,
-    'Show the same person three times side by side: front view, three-quarter view, side profile. Full upper body, even lighting, sharp details of face, hair, glasses and costume.',
+    'Show the same person three times side by side: front view, three-quarter view, side profile. Full upper body, even lighting, sharp details of face, hair, facial hair, accessories and costume.',
     `Style: ${project.style}.`,
     'No text, no labels, no logos.'
   ].join('\n');
@@ -241,7 +241,7 @@ function renderScene() {
       el('button', { class: shot === 'face' ? 'on' : '', onclick: () => { shotOverride[s.id] = 'face'; renderScene(); } }, '🙂 เห็นหน้า'),
       el('button', { class: shot === 'broll' ? 'on' : '', onclick: () => { shotOverride[s.id] = 'broll'; renderScene(); } }, '🎥 B-roll / ข้ามไหล่')),
     el('div', { class: 'toggle' },
-      el('button', { class: audioMode() === 'narration' ? 'on' : '', onclick: () => setAudio('narration') }, '🔇 ครูไม่พูด (เสียงบรรยายใส่ทีหลัง)'),
+      el('button', { class: audioMode() === 'narration' ? 'on' : '', onclick: () => setAudio('narration') }, project.speaker === 'narrator' ? '🔇 ตัวละครไม่พูด (เสียงบรรยายใส่ทีหลัง)' : '🔇 ครูไม่พูด (เสียงบรรยายใส่ทีหลัง)'),
       el('button', { class: audioMode() === 'veo' ? 'on' : '', onclick: () => setAudio('veo') }, project.speaker === 'narrator' ? '🗣️ เสียงผู้บรรยายจาก Veo' : '🗣️ ครูพูดเอง (เสียง Veo)')),
     audioMode() === 'veo' ? el('div', { class: 'warn-line' }, 'Veo แนบเสียงต้นแบบไม่ได้ เสียงแต่ละคลิปจะคล้ายกันจากคำบรรยายเสียงเท่านั้น ถ้าเสียงต่างมาก ให้สร้างใหม่แล้วเลือกคลิปที่เสียงใกล้คลิปแรกที่สุด') : null,
     el('ol', { class: 'steps' },
@@ -255,7 +255,7 @@ function renderScene() {
     promptBox('① ภาพเฟรมแรก (Nano Banana)', framePrompt(s), 'prompt ภาพ', fileName(s, 'nanobanana')),
     promptBox('② วิดีโอ (Veo)', videoPrompt(s), 'prompt วิดีโอ', fileName(s, 'veo')),
     el('div', { class: 'check' }, el('div', { class: 'k field' }, 'เช็กก่อนส่ง'),
-      ['หน้า ทรงผม แว่น และชุด ตรงกับภาพต้นแบบ',
+      ['หน้า ทรงผม หนวดเครา เครื่องประดับ และชุด ตรงกับภาพต้นแบบ',
        s.text && s.text.length ? `ตัวหนังสือสะกดถูก มีแค่ ${s.text.join(' · ')} ไม่มีคำอื่นหรือตัวอักษรมั่ว` : 'ไม่มีตัวหนังสือ ซับ หรือลายน้ำในวิดีโอ',
        audioMode() !== 'veo' ? 'ตัวละครไม่ได้พูด (เสียงบรรยายใส่ทีหลัง)'
          : project.speaker === 'narrator' ? 'เสียงผู้บรรยายพูดครบประโยค เสียงคล้ายคลิปของฉากก่อน ๆ ตัวละครในภาพไม่พูด'

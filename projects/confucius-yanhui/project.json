@@ -1,0 +1,302 @@
+{
+  "format": "ai-pass-studio/1",
+  "id": "confucius-yanhui",
+  "title": "ขงจื๊อกับเหยียนหุย — ละครคุณธรรมแบบคนจริง",
+  "summary": "นิทานคุณธรรมจากคัมภีร์หลี่ซื่อชุนชิว: ขงจื๊อเห็นเหยียนหุยหยิบข้าวในหม้อกิน แล้วจึงรู้ว่าเป็นข้าวที่เปื้อนเขม่า — สิ่งที่เห็นด้วยตาอาจเป็นความจริงเพียงครึ่งเดียว แบ่งให้นักเรียนทำคนละฉาก (ร่างจาก Gemini Enterprise)",
+  "aspect": "16:9",
+  "scene_sec": 8,
+  "language": "th",
+  "audio": "narration",
+  "speaker": "narrator",
+  "style": "cinematic photography, ultra-realistic historical film, highly detailed faces with natural skin texture and pores, raw image, dramatic volumetric side lighting, authentic Han Dynasty atmosphere, detailed historical attire, 35mm lens, shallow depth of field, masterpiece, 8k",
+  "voice": "Thai male storyteller around 40, calm, warm and wise, clear standard Central Thai pronunciation, moderate pace with gentle pauses",
+  "submit": "",
+  "characters": [
+    {
+      "id": "confucius",
+      "kind": "character",
+      "name": "ขงจื๊อ - มหาปราชญ์ผู้ยิ่งใหญ่แห่งแผ่นดินจีน",
+      "role": "Confucius (ปราชญ์ขงจื๊อ)",
+      "anchors": [
+        "ชายจีนสูงวัยอายุประมาณ 65-70 ปี บุคลิกสงบนิ่ง สุขุม เปี่ยมด้วยความเมตตาและรอยยิ้มปราชญ์",
+        "สวมชุดคลุมบัณฑิตสีน้ำเงินหม่นหรือเขียวอมเทา (traditional Han teal blue scholar robes) เนื้อผ้าหนาแบบโบราณ",
+        "มีหนวดเคราสีเทาขาวเรียวยาวสลวย (long grey flowing beard and mustache) ดวงตามีรอยย่นตามวัย",
+        "ผมสีดอกเลามัดรวบสูงแบบดั้งเดิม (topknot hair with jade hairpin)"
+      ],
+      "prompt": "an elderly wise Chinese scholar in his late 60s, with a long grey flowing beard, thoughtful grey eyes with age lines, serene and quiet expression, wearing dark teal blue scholar robes with traditional belt, hair tied in high topknot",
+      "ref": null
+    },
+    {
+      "id": "yanhui",
+      "kind": "character",
+      "name": "เหยียนหุย - ศิษย์ผู้มีความกตัญญูและเปี่ยมล้นคุณธรรม",
+      "role": "Yan Hui (ศิษย์เอกเหยียนหุย)",
+      "anchors": [
+        "ชายหนุ่มชาวจีนอายุประมาณ 20-25 ปี บุคลิกสุภาพ ถ่อมตัว และแววตาซื่อสัตย์จริงใจ",
+        "หน้าตาเกลี้ยงเกลา (clean-shaven) มัดผมเป็นมวยกลมด้านบนเรียบร้อย",
+        "สวมชุดผ้าฝ้ายป่านสีน้ำตาลเรียบง่ายแบบชาวบ้านโบราณ (simple brown cotton peasant tunic)",
+        "กิริยาเอื้ออารี นอบน้อม พึงพอใจในชีวิตที่เรียบง่าย"
+      ],
+      "prompt": "an earnest young Chinese disciple in his early 20s, clean-shaven with handsome rustic features, humble and focused expression, wearing simple brown cotton tunic, hair tied in a neat small bun",
+      "ref": null
+    },
+    {
+      "id": "village",
+      "kind": "place",
+      "name": "กระท่อมดินท่ามกลางขุนเขาแคว้นเฉิน (Chinese Thatched Village)",
+      "role": "Historical Environment (ฉากหมู่บ้านโบราณ)",
+      "anchors": [
+        "กระท่อมฝาผนังดินมุงหลังคาด้วยหญ้าคา ล้อมรอบด้วยแนวไม้ไผ่โบราณอันเงียบสงบ",
+        "มีกองไฟดินเผาและเตาหินโบราณสำหรับหุงหม้อดินสุกปะทุควันขาวฟุ้ง",
+        "โทนสีส้มอิฐของกองไฟและสีเขียวใบไผ่ด้านหลัง ผสมสัดส่วนแสงแบบสว่างเป็นจุดๆ (Chiaroscuro lighting)"
+      ],
+      "prompt": "Inside a humble ancient Chinese village courtyard with earthen houses, thatched roof cottages, surround by a lush green bamboo forest, soft fog, smoking clay pot on an earthen open stove, dynamic volumetric cinematic light",
+      "ref": null
+    }
+  ],
+  "continuity": [
+    "ตัวละครคนจริงต้องหน้าเหมือนกันทุกฉาก: ทำภาพต้นแบบขงจื๊อและเหยียนหุยก่อน แล้วแนบทุกครั้ง",
+    "ฉากหลังหลักคือกระท่อมดินหลังคาหญ้าคาใต้ดงไผ่ มีเตาดินกับหม้อดินดำ ใช้ภาพต้นแบบฉากหลังแนบในฉากที่อยู่ที่กระท่อม",
+    "ตัวละครไม่พูด เสียงทั้งหมดเป็นผู้บรรยายนอกจอ ใส่ตอนรวมคลิป (ปากตัวละครปิด)",
+    "ฉาก 3 (ม้วนคัมภีร์) และฉาก 11 (มองออกประตู) ไม่มีคน เหมาะให้มือใหม่ทำ"
+  ],
+  "glossary": [
+    {
+      "term": "ขงจื๊อ (Confucius)",
+      "say": "ขง-จื๊อ (孔子)",
+      "meaning": "มหาปราชญ์ผู้ก่อตั้งลัทธิขงจื๊อ รากฐานอารยธรรมจีน เน้นคุณธรรม จริยธรรม และความกตัญญู — ตระหนักรู้ว่าความจริงที่เห็นกับตายังบิดเบือนได้หากขาดความเข้าใจเบื้องหลังอย่างรอบด้าน",
+      "tone": "",
+      "scenes": ""
+    },
+    {
+      "term": "เหยียนหุย (Yan Hui)",
+      "say": "เหยียน-หุย (颜回)",
+      "meaning": "ศิษย์เอกที่ขงจื๊อรักและยกย่องที่สุดว่าซื่อสัตย์ ถ่อมตัว มีคุณธรรมสูงสุดและยอมรับความยากลำบากได้ดี — ยอมกินข้าวปนเขม่าควันไฟที่เปื้อนเอง เพื่อเก็บข้าวสะอาดไร้มลทินไว้ให้อาจารย์และเพื่อนศิษย์กิน",
+      "tone": "",
+      "scenes": ""
+    },
+    {
+      "term": "หลี่ซื่อชุนชิว (Lüshi Chunqiu)",
+      "say": "หลี่-ซื่อ-ชุน-ชิว (吕氏春秋)",
+      "meaning": "สารานุกรมจีนโบราณอายุกว่า 2,200 ปี รวบรวมโดยเสนาบดี หลี่ ปู้เหว่ย ในยุคราชวงศ์ฉิน — บันทึกประวัติศาสตร์คำสอนสำคัญเรื่องการห้ามด่วนตัดสินคนตามความคุ้นชินของประสาทสัมผัส",
+      "tone": "",
+      "scenes": ""
+    },
+    {
+      "term": "แคว้นเฉิน - แคว้นไช่",
+      "say": "แคว้น-เฉิน / แคว้น-ไช่ (Chen / Cai)",
+      "meaning": "ดินแดนที่ขงจื๊อและคณะศิษย์ถูกทหารล้อมจับและปิดกั้นระหว่างเดินทางเผยแผ่ธรรมะ จนเกือบสิ้นเสบียง — สภาพวิกฤต 7 วันที่ไม่เหลืออาหาร คือจุดทดสอบคุณธรรมความซื่อสัตย์ของมนุษย์ที่แท้จริง",
+      "tone": "",
+      "scenes": ""
+    },
+    {
+      "term": "ความจริงครึ่งเดียว (Half-Truth)",
+      "say": "ความ-จริง-ครึ่ง-เดียว",
+      "meaning": "ความคุ้นเคยด่วนตัดสินของมนุษย์เมื่อมองเห็นเฉพาะภาพตรงหน้าแล้วด่วนสรุปข้อกล่าวหาลอยๆ — ตาสัมผัสได้เพียงปรากฏการณ์ภายนอก แต่เหตุผลความเสียสละภายในใจต้องใช้เวลาและปัญญาพิสูจน์",
+      "tone": "",
+      "scenes": ""
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "time": "0:00 - 0:05",
+      "camera": "Dramatic Close-Up (มุมซูมหน้าขงจื๊อผู้เศร้าใจ)",
+      "shot": "face",
+      "visual": "ขงจื๊อมองตรงมาด้วยสายตาเจ็บปวดลึกๆ เบื้องหลังเป็นกระท่อมโบราณและกองไฟหุงข้าวพวยพุ่งควันขาว",
+      "say": "ขงจื๊อเห็นกับตาตัวเอง... ว่าศิษย์ที่ท่านไว้ใจที่สุดในโลก แอบหยิบข้าวในหม้อขึ้นมากินก่อนอาจารย์",
+      "sfx": "[เสียงไม้ฟืนแตกปะทุสะเก็ดไฟเบาๆ + เสียงเพลงบรรเลงกู่เจิงโทนหม่นหมองช้าขรึม]",
+      "gfx": "แสงไฟอุ่นสีส้มจากเตาฟืนกระทบใบหน้าซีกขวาของขงจื๊อ สร้างความคมชัดสมจริงของผิวและเงาตกกระทบ",
+      "pronunciation": "เน้นจังหวะเว้นช่วงตรงคำว่า 'เห็นกับตาตัวเอง...' เพื่อดึงอารมณ์ฉุดใจคนดู",
+      "action": "A dramatic close-up shot of an elderly wise Chinese scholar with a flowing grey beard looking deeply shocked and sorrowful, campfire light reflecting off his eyes, ancient thatched hut background.",
+      "broll": "A dramatic tight close-up on the sad wise eyes of the old scholar, fire embers floating in the dark night backdrop.",
+      "cast": [
+        "confucius",
+        "village"
+      ]
+    },
+    {
+      "id": "S02",
+      "time": "0:05 - 0:10",
+      "camera": "Wide Establishing Shot (มุมกว้างกึ่งบรรยากาศกระท่อม)",
+      "shot": "face",
+      "visual": "เตาดินที่มีหม้อหุงข้าวเดือดฟุ้งควันสีขาว ควันลอยขึ้นหาหลังคามุงจากในหมู่บ้านจีนโบราณที่อดอยาก",
+      "say": "ในวันที่ทุกคนอดอยากมาเจ็ดวัน ท่านเสียใจจนแทบทนไม่ได้ แทนที่จะตำหนิ ท่านกลับใช้อุบายทดสอบ",
+      "sfx": "[เสียงลมพัดผ่านดงไผ่พริ้วไหวสะกดอารมณ์ + เสียงน้ำเดือดปุดในหม้อดิน]",
+      "gfx": "ควันไฟสีขาวฟุ้งกระจายตัดกับโทนสีมืดของป่าไผ่โบราณที่ล้อมกระท่อมดิน",
+      "pronunciation": "ออกเสียงคำว่า 'อดอยาก' และ 'ใช้อุบายทดสอบ' ด้วยความสุขุมชวนให้ติดตามคิด",
+      "action": "A wide establishing shot of a humble ancient Chinese earthen hut with a smoking clay pot boiling over an open fire, a bamboo fence, surrounded by high dramatic mountain peaks.",
+      "broll": "Close-up of a rustic black clay pot boiling with hot white steam rising up toward the old thatched roof of a Chinese peasant cottage.",
+      "cast": [
+        "village"
+      ]
+    },
+    {
+      "id": "S03",
+      "time": "0:10 - 0:15",
+      "camera": "Detail Close-Up (ช็อตซูมม้วนคัมภีร์ไม้ไผ่)",
+      "shot": "face",
+      "visual": "ม้วนคัมภีร์ไม้ไผ่จีนโบราณมัดเชือกสีแดงวางอยู่บนโต๊ะไม้หยาบ มีแดดรำไรส่องกระทบตัวอักษรแกะสลัก",
+      "say": "เรื่องนี้บันทึกไว้ในคัมภีร์ หลี่ซื่อชุนชิว ตำราจีนโบราณอายุกว่าสองพันปี...",
+      "sfx": "[เสียงลมพัดกระทบป้ายไม้ม้วนสั่นไหวเบาๆ + ท่วงทำนองเครื่องสายพิณจีนแผ่วเบา]",
+      "gfx": "โฟกัสความลึกตื้นชัดสูง เห็นลวดลายขรุขระของม้วนคัมภีร์ไม้ไผ่โบราณ",
+      "pronunciation": "หลี่ซื่อชุนชิว อ่านว่า หลี่-ซื่อ-ชุน-ชิว (Lüshi Chunqiu)",
+      "action": "A beautiful close-up of a traditional ancient Chinese bamboo slip scroll bound with a red cord, lying on a rustic weathered wooden table under natural morning sunray.",
+      "broll": "Close-up on carved Chinese characters on ancient bamboo slats, showing age, dust particles floating in the light shaft.",
+      "cast": []
+    },
+    {
+      "id": "S04",
+      "time": "0:15 - 0:20",
+      "camera": "Medium Wide Tracking (มุมครูและศิษย์เดินเท้า)",
+      "shot": "face",
+      "visual": "ขงจื๊อเดินถือไม้เท้าขรุขระเคียงข้างเหยียนหุยและคณะผู้ร่วมทางตามทางเดินฝุ่นแดงดูอิดโรย",
+      "say": "ครั้งหนึ่ง ขงจื๊อกับลูกศิษย์เดินทางผ่านดินแดนแคว้นเฉินและแคว้นไช่ แล้วถูกปิดล้อม เสบียงหมดเกลี้ยง",
+      "sfx": "[เสียงก้าวเดินเตะฝุ่นถนนแห้งแล้ง + เสียงลมหวีดหวิวแคว้นกันดาร]",
+      "gfx": "โทนสีซีดจางของเสื้อผ้าที่เปื้อนฝุ่นและทิวทัศน์หุบเขาร้างอันแห้งแล้งเพื่อเน้นย้ำความยากลำบาก",
+      "pronunciation": "แคว้นเฉิน แคว้นไช่ อ่านว่า แคว้น-เฉิน-และ-แคว้น-ไช่ (Chen and Cai states)",
+      "action": "A medium tracking shot of an old bearded scholar and his young travel-worn disciples walking on a dusty path through desolate mountain valleys in ancient China.",
+      "broll": "Low angle shot of straw-sandaled feet walking heavily over dry dirt ground and withered leaves.",
+      "cast": [
+        "confucius",
+        "yanhui"
+      ]
+    },
+    {
+      "id": "S05",
+      "time": "0:20 - 0:25",
+      "camera": "Medium Portrait (ช็อตแนะนำตัวละครเหยียนหุย)",
+      "shot": "face",
+      "visual": "เหยียนหุยประกบมือสองข้างโค้งก้มคารวะนอบน้อม แววตามีรอยยิ้มซื่อตรงและศรัทธา",
+      "say": "ในหมู่ลูกศิษย์ทั้งหมด ขงจื๊อรักและไว้ใจเหยียนหุยมากที่สุด เพราะเขาเป็นคนซื่อสัตย์ ถ่อมตน และมีคุณธรรมสูง",
+      "sfx": "[เสียงดนตรีขลุ่ยไม้ขยับก้องกังวานสื่ออารมณ์ชื่นชมและสงบสุข]",
+      "gfx": "แสงอาทิตย์รำไรยามเช้ากระทบด้านหลังศีรษะ (Rim Light) เกิดเป็นกรอบสีทองรอบตัวเหยียนหุย",
+      "pronunciation": "เหยียนหุย อ่านว่า เหียน-หุย (Yan Hui) ผู้เป็นศิษย์รักที่สุด",
+      "action": "A handsome young Chinese disciple with earnest eyes and clean skin, wearing simple brown robes, bowing respectfully with hands clasped together in front of a bamboo background.",
+      "broll": "Close-up on hands clasped in traditional Chinese scholar bow, clean clothes, warm and humble morning sun.",
+      "cast": [
+        "yanhui"
+      ]
+    },
+    {
+      "id": "S06",
+      "time": "0:25 - 0:30",
+      "camera": "Medium Shot (ฉากหุงหาอาหาร)",
+      "shot": "face",
+      "visual": "เหยียนหุยนั่งยองคุมเตา ดึงฟืนจัดเตาหินและพัดควันไฟให้เดือดพล่าน ค่อยๆ ดูหม้อดินด้วยความตั้งใจ",
+      "say": "วันหนึ่ง เหยียนหุยได้ข้าวมาจำนวนหนึ่งและนำมาหุง ขณะข้าวใกล้สุก ขงจื๊อที่นอนพักผ่อนอยู่มองมา",
+      "sfx": "[เสียงเป่าฟืนและควันไฟปะทุเบาๆ + ดนตรีคลอสร้างอารมณ์อบอุ่น]",
+      "gfx": "โฟกัสความเดือดของข้าวสีขาวและเม็ดข้าวที่ปะทะไอน้ำร้อนภายในหม้อดินสีดำขรุขระ",
+      "pronunciation": "เน้นความผ่อนคลายของน้ำเสียง เล่าเรื่องเหตุการณ์หุงข้าวสุกสบายๆ",
+      "action": "A young Chinese disciple sits next to a campfire, stirring a black boiling clay pot of rice with a wooden ladle inside a rustic courtyard.",
+      "broll": "Close-up of a wooden ladle scoop stirring pure white rice inside a boiling rustic clay pot with steam rising.",
+      "cast": [
+        "yanhui",
+        "village"
+      ]
+    },
+    {
+      "id": "S07",
+      "time": "0:30 - 0:35",
+      "camera": "Over-the-Shoulder (มุมความเข้าใจผิดสำคัญ)",
+      "shot": "face",
+      "visual": "กล้องมองผ่านหลังขงจื๊อที่แอบดูจากนอกชาน เห็นเงาเหยียนหุยใช้มือหยิบข้าวปั้นเล็กๆ ใส่ปากเคี้ยวเงียบๆ",
+      "say": "ท่านเห็นชัดเจนว่าเหยียนหุยใช้มือหยิบข้าวในหม้อขึ้นมากิน หัวใจของอาจารย์แทบแตกสลาย...",
+      "sfx": "[เสียงสไลด์มุมกล้องเงียบเชียบ + จังหวะดนตรีหยุดนิ่งทิ้งปมเจ็บปวด]",
+      "gfx": "โฟกัสเหยียนหุยที่กินข้าวฉากหน้า และเบลอหน้าขงจื๊อที่กำลังตกใจและผิดหวังลึกๆ อยู่ในเบลอฉากหลัง",
+      "pronunciation": "เสียงพากย์หล่นโทนต่ำ เน้นคำว่า 'หัวใจของอาจารย์แทบแตกสลาย'",
+      "action": "Over-the-shoulder shot from behind an old Chinese scholar looking with sadness toward a young man who is taking a pinch of rice from a cooking pot with his fingers.",
+      "broll": "Close-up on a hand carefully picking a small portion of white cooked rice from a black clay pot, steam floating.",
+      "cast": [
+        "confucius",
+        "yanhui",
+        "village"
+      ]
+    },
+    {
+      "id": "S08",
+      "time": "0:35 - 0:40",
+      "camera": "Medium Shot (ฉากถวายข้าวและท้าทายความคิด)",
+      "shot": "face",
+      "visual": "เหยียนหุยยื่นถ้วยข้าวถวายด้วยเข่าทั้งสอง ขงจื๊อมองถ้วยข้าวนั้นด้วยดวงตาใคร่รู้พินิจพิเคราะห์",
+      "say": "เมื่อข้าวสุก เหยียนหุยยกมาถวาย ขงจื๊อจึงพูดว่า 'ข้าอยากนำข้าวสะอาดที่ยังไม่มีใครแตะต้อง ไปเซ่นไหว้บรรพบุรุษ'",
+      "sfx": "[เสียงเสื้อผ้าผ้าฝ้ายขยับตัวเสียดสีเบาๆ + เสียงขลุ่ยจีนท่วงทำนองเย็นๆ]",
+      "gfx": "ภาพคมชัดที่เน้นความสัมพันธ์ของครูและศิษย์ นอบน้อมแต่แฝงการสังเกตเชิงลึก",
+      "pronunciation": "คำว่า 'เซ่นไหว้บรรพบุรุษ' ออกเสียงให้สุภาพ สูงส่ง และน่านับถือ",
+      "action": "A young Chinese disciple kneeling and offering a wooden bowl of hot steaming white rice to an old wise teacher who sits under a thatched roof, ancient court style.",
+      "broll": "Close-up of a simple wooden bowl of steaming white rice being handed over carefully with both hands.",
+      "cast": [
+        "confucius",
+        "yanhui",
+        "village"
+      ]
+    },
+    {
+      "id": "S09",
+      "time": "0:40 - 0:45",
+      "camera": "Medium Close-Up (ฉากเผยความจริง)",
+      "shot": "face",
+      "visual": "เหยียนหุยรีบผายมือห้ามสีหน้ามีกิริยาตกใจ อธิบายด้วยแววตาบริสุทธิ์ ชี้ไปที่หม้อข้าวหลังคามีเขม่าดำ",
+      "say": "เหยียนหุยรีบห้าม 'ไม่ได้ครับ เขม่าควันร่วงลงไป ข้าเสียดายจึงหยิบส่วนที่เปื้อนกินเอง ข้าวนี้ไม่สะอาดสำหรับเซ่นไหว้แล้ว'",
+      "sfx": "[เสียงเป่าลมหายใจร้อนๆ + เพลงกู่เจิงเริ่มกระพือรัวเปลี่ยนอารมณ์กระจ่างใส]",
+      "gfx": "แสงอาทิตย์สีเหลืองสว่างส่องเคลียร์ใบหน้าเหยียนหุย สะท้อนถึงความบริสุทธิ์ไร้มลทิน",
+      "pronunciation": "เสียงพากย์ของเหยียนหุยมีความจริงใจและนอบน้อม สั่นเล็กน้อยด้วยความกังวลว่าครูจะเข้าใจผิด",
+      "action": "An earnest young Chinese disciple gesturing in explanation with a worry-free sincere smile, pointing towards an old clay stove inside a rustic cottage yard.",
+      "broll": "Close-up of black soot falling from a thatched roof ceiling onto a bowl of white rice, dramatic light.",
+      "cast": [
+        "yanhui",
+        "village"
+      ]
+    },
+    {
+      "id": "S10",
+      "time": "0:45 - 0:50",
+      "camera": "Dramatic Portrait (ขงจื๊อยอมรับความผิดพลาด)",
+      "shot": "face",
+      "visual": "ขงจื๊อหลับตานิ่งและเอามือกุมหน้าอก ถอนหายใจอย่างซาบซึ้งและละอายที่ด่วนตัดสินศิษย์ดีที่สุด",
+      "say": "ขงจื๊อนิ่งไป... ตระหนักว่าตาที่เห็นยังเชื่อถือไม่ได้ ใจก็พึ่งพายังไม่ได้ การจะรู้จักคนอย่างแท้จริงนั้นยากยิ่งนัก",
+      "sfx": "[เสียงลมถอนหายใจแผ่วเบา + ดนตรีซอเอ้อหู บรรเลงเพลงเศร้าซาบซึ้งอบอุ่น]",
+      "gfx": "มืดรอบตัวและสว่างเจาะตรงตัวของขงจื๊อ เพื่อสะท้อนความตระหนักรู้จากสมาธิด้านในตนเอง",
+      "pronunciation": "อ่านคำว่า 'ยากยิ่งนัก' ให้กังวานและทรงพลังสะท้อนปรัชญาของชีวิต",
+      "action": "An old Chinese wise teacher sitting, closing his eyes with a profound warm emotional expression, placing a hand on his chest, bamboo shadows on his face.",
+      "broll": "A macro detail of tear welling up slightly in the wise crinkles of an elderly man's eye, highly emotional facial details.",
+      "cast": [
+        "confucius"
+      ]
+    },
+    {
+      "id": "S11",
+      "time": "0:50 - 0:55",
+      "camera": "Atmospheric Abstract Shot (มุมคิดแบบภาพยนตร์)",
+      "shot": "face",
+      "visual": "มองผ่านกรอบประตูไม้ออกไปเห็นป่าไผ่และทางเดินที่ทอดยาวไร้ผู้คน ใบไผ่ปลิวว่อนตามแรงลมพัด",
+      "say": "ลองนึกถึงชีวิตเรา เราเห็นคนอื่นเพียงชั่วครู่เดียว แล้วก็ด่วนตัดสินเขาทั้งคน โดยไม่เคยรู้เรื่องราวเบื้องหลังเลย",
+      "sfx": "[เสียงลมพายุพัดหวีดหวิวเบาๆ + ดนตรีสงบนิ่งทิ้งปมความคิดกับผู้ชม]",
+      "gfx": "การเบลอขอบภาพสร้างมิติให้ผู้ชมรู้สึกเหมือนกำลังตกตะกอนความคิดภายในใจของตน",
+      "pronunciation": "น้ำเสียงเปลี่ยนเป็นแบบสนทนากับนักเรียน ชวนกลับมาทบทวนพฤติกรรมในชีวิตประจำวัน",
+      "action": "An atmospheric view from inside a dark wooden Chinese room, looking through an open wooden door towards a lush green bamboo path with falling bamboo leaves.",
+      "broll": "Close-up on dry autumn leaves sliding along a cobblestone path of an ancient Chinese courtyard.",
+      "cast": [
+        "village"
+      ]
+    },
+    {
+      "id": "S12",
+      "time": "0:55 - 1:00",
+      "camera": "Wide Peace Shot (ฉากปิดแสนอบอุ่น)",
+      "shot": "face",
+      "visual": "ขงจื๊อและเหยียนหุยนั่งเผชิญหน้าคุยธรรมะข้างกองไฟที่คุโชน นอกกระท่อมโบราณ ยิ้มหัวเราะและเอื้อเฟื้อข้าวกัน",
+      "say": "สิ่งที่เห็นด้วยตาอาจมีเพียงครึ่งเดียว ก่อนจะตัดสินใคร ลองถามตัวเองก่อนว่า เรารู้เรื่องราวทั้งหมดแล้วหรือยัง",
+      "sfx": "[เสียงกลองจีนเบาตบท้าย + เพลงบรรเลงจบลงด้วยความอบอุ่นและมีพลังปัญญา]",
+      "gfx": "บรรยากาศแสงอบอุ่นทั่วทั้งรูปสีส้มทองอบอวล ย้ำถึงความเข้าใจ คืนดี และความซื่อสัตย์เหนือกาลเวลา",
+      "pronunciation": "จังหวะปิดกระชับ หนักแน่น ให้เสียงกังวานมีคุณค่าค้างในใจผู้ฟัง",
+      "action": "The wise old scholar and his honest young disciple sitting peacefully together next to a campfire, smiling, sharing food, beautiful ancient Chinese village landscape backdrop.",
+      "broll": "A wide cinematic closure of the ancient village under the soft glowing sunset, smoke slowly fading into the skies.",
+      "cast": [
+        "confucius",
+        "yanhui",
+        "village"
+      ]
+    }
+  ]
+}
