@@ -113,7 +113,7 @@ function framePrompt(scene) {
     ...places.map((c) => `Setting: ${c.prompt}`),
     people.some((c) => c.ref) ? 'Use the attached reference image(s): keep the face, hairstyle, glasses and costume exactly the same as the reference.' : '',
     `Style: ${project.style}.`,
-    'No text, no letters, no subtitles, no logos, no watermark anywhere in the image.'
+    'No text anywhere: holograms and screens show only icons, shapes, charts and pictures — no letters, numbers or characters of any language (Thai, English or invented), no subtitles, no logos, no watermark.'
   ].filter(Boolean).join('\n');
 }
 
@@ -126,7 +126,7 @@ function videoPrompt(scene) {
     `Action: ${shot === 'broll' ? scene.broll : scene.action}`,
     hasPerson ? 'The presenter does NOT speak: mouth closed or gently smiling, expressive hand gestures only (the Thai narration is added later in editing).' : '',
     'Audio: soft ambient sound effects only, no voice, no dialogue, no music with lyrics.',
-    'No on-screen text, no subtitles, no captions, no logos, no watermark.',
+    'No text appears at any moment: holograms and screens show only icons, shapes, charts and pictures — no letters, numbers or characters of any language, no subtitles, no captions, no logos, no watermark.',
     `Style: ${project.style}.`
   ].filter(Boolean).join('\n');
 }
