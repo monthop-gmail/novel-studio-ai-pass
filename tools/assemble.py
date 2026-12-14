@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""รวมคลิปรายฉากจากหลายคน (Veo / อื่น ๆ) เป็นวิดีโอเดียว: เรียงตาม project.json, ปิดเสียงคลิป, ใส่เสียงบรรยายชุดเดียว และซับไทย
+
+  python3 tools/assemble.py projects/scifi-teacher/project.json \
+      --clips work/scifi-teacher/clips [--tts edge | --narration DIR_หรือ_ไฟล์] [--out ไฟล์.mp4]
+
+คลิปของฉาก: ไฟล์ในโฟลเดอร์ --clips ที่ชื่อขึ้นต้นด้วยรหัสฉาก เช่น S03_veo_01.mp4 (มีหลายไฟล์ใช้ตัวท้ายสุดตามชื่อ
+หรือระบุเองด้วย --pick S03=S03_veo_02.mp4) ฉากที่ยังไม่มีคลิปจะเป็นจอดำมีข้อความ "ยังไม่มีคลิป" — รวมได้ตั้งแต่ยังส่งไม่ครบ
+
+เสียงบรรยาย (เลือกอย่างเดียว):
+  --tts edge          เสียงสังเคราะห์ชั่วคราวรายฉาก (ต้องมี pip install edge-tts) ฉากยืดตามความยาวเสียง
+  --narration DIR     โฟลเดอร์ไฟล์เสียงรายฉาก S01.wav/.mp3/.m4a … ฉากยืดตามความยาวเสียง
+  --narration FILE    ไฟล์เสียงเดียวทั้งเรื่อง วางตั้งแต่วินาทีแรก ฉากยาวคงที่ตาม scene_sec
+  (ไม่ใส่)            ไม่มีเสียงบรรยาย มีแต่ซับ
+
+ฟอนต์ซับ: Sarabun ใน --fonts (ค่าเริ่มต้น .work/fonts) ดู tools/get_fonts.sh
+"""
+import argparse, asyncio, glob, hashlib, json, os, re, subprocess, sys, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument("project")
+ap.add_argument("--clips", help="โฟลเดอร์คลิปรายฉาก (ค่าเริ่มต้น work/<id>/clips)")
+ap.add_argument("--pick", action="append", default=[], help="เลือกไฟล์ของฉากเอง เช่น S03=S03_veo_02.mp4")
+ap.add_argument("--tts", choices=["edge"])
+ap.add_argument("--tts-voice", default="th-TH-NiwatNeural")
+ap.add_argument("--rate", default="-5%")
+ap.add_argument("--narration")
+ap.add_argument("--clip-audio", type=float, default=0.0, help="ความดังเสียงจากคลิป 0–1 (ค่าเริ่มต้น 0 = ปิด)")
+ap.add_argument("--no-subs", action="store_true")
+ap.add_argument("--fonts", default=os.path.join(ROOT, ".work", "fonts"))
+ap.add_argument("--out")
+A = ap.parse_args()
+
+P = json.load(open(A.project, encoding="utf-8"))
+PID = P.get("id") or os.path.basename(os.path.dirname(os.path.abspath(A.project)))
+SEC = float(P.get("scene_sec", 5))
+W, H = (1080, 1920) if str(P.get("aspect", "16:9")).startswith("9:16") else (1920, 1080)
+FPS, SR = 30, 48000
+CLIPS = A.clips or os.path.join(ROOT, "work", PID, "clips")
+OUTD = os.path.join(ROOT, "work", PID, "out")
+WORK = os.path.join(OUTD, "_work")
+os.makedirs(WORK, exist_ok=True)
+PICK = dict(p.split("=", 1) for p in A.pick)
+
+
+def run(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"คำสั่งล้มเหลว: {' '.join(cmd[:8])}…\n{r.stderr[-1500:]}")
+    return r.stdout
+
+
+def probe(p):
+    return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip() or 0)
+
+
+def has_audio(p):
+    return bool(run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", p]).strip())
+
+
+def find_clip(sid):
+    if sid in PICK:
+        p = PICK[sid] if os.path.isabs(PICK[sid]) else os.path.join(CLIPS, PICK[sid])
+        if not os.path.exists(p):
+            sys.exit(f"--pick {sid}: ไม่พบ {p}")
+        return p
+    c = sorted(f for f in glob.glob(os.path.join(CLIPS, f"{sid}*"))
+               if re.match(rf"{re.escape(sid)}(_|\.)", os.path.basename(f)) and f.lower().endswith((".mp4", ".webm", ".mov", ".m4v")))
+    return c[-1] if c else None
+
+
+# ------------------------------------------------------------------ เสียงบรรยาย
+async def tts_one(text, out):
+    import edge_tts
+    tmp = out + ".mp3"
+    await edge_tts.Communicate(text, A.tts_voice, rate=A.rate).save(tmp)
+    run(["ffmpeg", "-y", "-i", tmp, "-ar", str(SR), "-ac", "1", out])
+    os.remove(tmp)
+
+
+def narration_per_scene():
+    """คืน {sid: ไฟล์เสียง} หรือ {} ถ้าไม่ได้ใช้เสียงรายฉาก"""
+    out = {}
+    if A.tts == "edge":
+        try:
+            import edge_tts  # noqa: F401
+        except ImportError:
+            sys.exit("--tts edge ต้องติดตั้ง edge-tts ก่อน: pip install edge-tts")
+        for s in P["scenes"]:
+            key = hashlib.sha1(repr((s["say"], A.tts_voice, A.rate)).encode()).hexdigest()[:12]
+            wav = os.path.join(WORK, f"tts_{key}.wav")
+            if not os.path.exists(wav):
+                asyncio.run(tts_one(s["say"], wav))
+            out[s["id"]] = wav
+    elif A.narration and os.path.isdir(A.narration):
+        for s in P["scenes"]:
+            c = [f for f in glob.glob(os.path.join(A.narration, f"{s['id']}.*")) if f.lower().endswith((".wav", ".mp3", ".m4a", ".ogg", ".flac"))]
+            if c:
+                out[s["id"]] = c[0]
+            else:
+                print(f"  ! {s['id']}: ไม่มีไฟล์เสียงใน {A.narration} — ฉากนี้เงียบ")
+    return out
+
+
+# ------------------------------------------------------------------ ภาพรายฉาก
+def render_scene(src, out, sec):
+    """คลิปหนึ่งฉาก → ยาว sec วินาทีพอดี ขนาด W×H มีแทร็กเสียง (เสียงคลิปตาม --clip-audio หรือเงียบ)"""
+    frames = max(int(round(sec * FPS)), 2)
+    if src:
+        dur = probe(src) or sec
+        slow = min(max(sec / dur, 1.0), 1.5)  # ช้าลงได้ไม่เกิน 1.5 เท่า ที่เหลือค้างเฟรมสุดท้าย
+        vf = (f"setpts={slow:.4f}*PTS,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+              f"crop={W}:{H},tpad=stop_mode=clone:stop_duration={sec:.2f},format=yuv420p")
+        inp = ["-i", src]
+        if A.clip_audio > 0 and has_audio(src):
+            af = f"atempo={1 / slow:.4f},volume={A.clip_audio},apad,aresample={SR},aformat=channel_layouts=stereo"
+            amap = ["-map", "0:v", "-map", "0:a", "-af", af]
+        else:
+            inp += ["-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=stereo"]
+            amap = ["-map", "0:v", "-map", "1:a"]
+    else:
+        vf = "format=yuv420p"
+        inp = ["-f", "lavfi", "-i", f"color=c=0x0b0f19:s={W}x{H}:r={FPS}", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=stereo"]
+        amap = ["-map", "0:v", "-map", "1:a"]
+    run(["ffmpeg", "-y", *inp, *amap, "-vf", vf, "-frames:v", str(frames), "-t", f"{sec:.3f}",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-r", str(FPS),
+         "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-ac", "2", out])
+
+
+# ------------------------------------------------------------------ ซับ
+def ts(t):
+    return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+
+
+def split_lines(text, maxlen):
+    words, lines, cur = re.split(r"(\s+)", text), [], ""
+    for w in words:
+        if len(cur) + len(w) > maxlen and cur.strip():
+            lines.append(cur.strip()); cur = ""
+        cur += w
+    if cur.strip():
+        lines.append(cur.strip())
+    return lines
+
+
+def sub_events(text, start, end, maxlen):
+    """ข้อความยาวแบ่งเป็นช่วงละไม่เกิน 2 บรรทัด เวลาตามสัดส่วนความยาว"""
+    lines = split_lines(text, maxlen)
+    pages = [lines[i:i + 2] for i in range(0, len(lines), 2)]
+    total = sum(len("".join(p)) for p in pages) or 1
+    t, ev = start, []
+    for p in pages:
+        d = (end - start) * len("".join(p)) / total
+        ev.append((t, t + d, r"\N".join(x.replace("{", "(").replace("}", ")") for x in p)))
+        t += d
+    return ev
+
+
+def write_ass(path, events, cards):
+    vertical = H > W
+    size, mv, maxlen = (64, 520, 22) if vertical else (60, 70, 40)
+    L = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "", "[V4+ Styles]",
+         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
+         "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+         f"Style: Sub,Sarabun SemiBold,{size},&H00FFFFFF,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,4,2,2,80,80,{mv},1",
+         "Style: Card,Sarabun SemiBold,60,&H00C0C0C0,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,80,80,0,1",
+         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    for s, e, text in events:
+        for a, b, t in sub_events(text, s, e, maxlen):
+            L.append(f"Dialogue: 0,{ts(a)},{ts(b)},Sub,,0,0,0,,{t}")
+    for s, e, text in cards:
+        L.append(f"Dialogue: 1,{ts(s)},{ts(e)},Card,,0,0,0,,{text}")
+    open(path, "w", encoding="utf-8").write("\n".join(L) + "\n")
+
+
+# ------------------------------------------------------------------ main
+def main():
+    voices = narration_per_scene()
+    single = A.narration if A.narration and os.path.isfile(A.narration) else None
+    parts, events, cards, t = [], [], [], 0.0
+    missing = []
+    print(f"{PID}: {len(P['scenes'])} ฉาก · {W}×{H} · คลิปจาก {os.path.relpath(CLIPS, ROOT)}")
+    for s in P["scenes"]:
+        sid = s["id"]
+        clip = find_clip(sid)
+        vdur = probe(voices[sid]) if sid in voices else 0
+        sec = max(SEC, vdur + 0.6) if voices else SEC
+        part = os.path.join(WORK, f"{sid}.mp4")
+        render_scene(clip, part, sec)
+        parts.append(part)
+        if not clip:
+            missing.append(sid)
+            cards.append((t, t + sec, f"{sid} — ยังไม่มีคลิป"))
+        say = s.get("say", "")
+        if say and not A.no_subs:
+            events.append((t + 0.2, t + max(vdur + 0.3, sec - 0.15), say) if vdur else (t + 0.1, t + sec - 0.1, say))
+        print(f"  {sid} {sec:5.1f}s  {os.path.basename(clip) if clip else '(ยังไม่มีคลิป)'}{'  เสียง %.1fs' % vdur if vdur else ''}")
+        s["_start"], s["_len"] = t, sec
+        t += sec
+    total = t
+
+    lst = os.path.join(WORK, "concat.txt")
+    open(lst, "w").write("".join(f"file '{os.path.basename(p)}'\n" for p in parts))
+    joined = os.path.join(WORK, "joined.mp4")
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined])
+
+    # เสียงบรรยาย: วางแต่ละฉากที่จุดเริ่มฉาก + 0.2 วินาที หรือไฟล์เดียวตั้งแต่ 0
+    inputs, filt, labels = ["-i", joined], [], ["[0:a]"]
+    if voices:
+        for i, s in enumerate(x for x in P["scenes"] if x["id"] in voices):
+            inputs += ["-i", voices[s["id"]]]
+            ms = int((s["_start"] + 0.2) * 1000)
+            filt.append(f"[{i + 1}:a]aresample={SR},aformat=channel_layouts=stereo,adelay={ms}|{ms}[n{i}]")
+            labels.append(f"[n{i}]")
+    elif single:
+        inputs += ["-i", single]
+        filt.append(f"[1:a]aresample={SR},aformat=channel_layouts=stereo[n0]")
+        labels.append("[n0]")
+    filt.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0:duration=first,"
+                f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SR},aformat=channel_layouts=stereo[a]")
+
+    vf = "null"
+    if events or cards:
+        ass = os.path.join(WORK, "subs.ass")
+        write_ass(ass, events, cards)
+        if not os.path.isdir(A.fonts):
+            sys.exit(f"ไม่พบโฟลเดอร์ฟอนต์ {A.fonts} — รัน tools/get_fonts.sh หรือใส่ --fonts")
+        vf = f"ass={ass}:fontsdir={A.fonts}"
+    filt.insert(0, f"[0:v]{vf}[v]")
+
+    out = A.out or os.path.join(OUTD, f"{PID}_{datetime.date.today():%Y%m%d}.mp4")
+    base, ext = os.path.splitext(out)
+    n = 2
+    while os.path.exists(out):  # ไม่ทับไฟล์เดิม
+        out = f"{base}_v{n}{ext}"; n += 1
+    tmp = out + ".part.mp4"  # เขียนเสร็จค่อยเปลี่ยนชื่อ ถ้าพังกลางทางจะไม่เหลือไฟล์เสียชื่อจริง
+    run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filt), "-map", "[v]", "-map", "[a]",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{total:.3f}", tmp])
+    os.replace(tmp, out)
+    print(f"✓ {os.path.relpath(out, ROOT) if out.startswith(ROOT) else out}  ({total:.1f} วินาที)")
+    if missing:
+        print(f"  ยังไม่มีคลิป {len(missing)} ฉาก: {' '.join(missing)}")
+
+
+main()

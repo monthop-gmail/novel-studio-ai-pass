@@ -1,0 +1,322 @@
+{
+  "format": "ai-pass-studio/1",
+  "id": "scifi-teacher",
+  "title": "ครู Sci-fi แนะนำ Gemini Nano Banana",
+  "summary": "คลิปแนะนำการสร้างภาพและวิดีโอด้วย AI ให้นักศึกษา ยาว 1 นาที ครูผู้ชายใส่แว่นเป็นผู้ดำเนินเรื่อง",
+  "aspect": "16:9",
+  "scene_sec": 5,
+  "language": "th",
+  "style": "3D sci-fi realistic animation, Unreal Engine 5 render style, photorealistic 3D character animation, cinematic lighting, shallow depth of field, vibrant cyan and gold neon accents, 8k resolution",
+  "characters": [
+    {
+      "id": "teacher",
+      "kind": "character",
+      "name": "อาจารย์หนุ่มสายเทคโนโลยี (Sci-Fi Digital Media Educator)",
+      "role": "Main Presenter (ตัวดำเนินเรื่องหลัก)",
+      "anchors": [
+        "ชายชาวเอเชียอายุประมาณ 30-35 ปี บุคลิกอบอุ่น กระตือรือร้น และเป็นมืออาชีพ",
+        "สวมแว่นตาอัจฉริยะ (Sleek Frameless Smart Glasses) ที่มีแสงสะท้อนโฮโลแกรมสีฟ้าอ่อน",
+        "สวมเสื้อแจ็กเก็ตผู้สอนยุคอนาคตสีขาวตัดดำ พร้อมแถบไฟนีออนสีฟ้า (White-and-black high-tech jacket with glowing cyan trim)",
+        "ท่าทางการพูดชัดเจน ใช้มือประกอบการอธิบาย (Expressive hand gestures controlling mid-air holograms)"
+      ],
+      "prompt": "A high-quality, ultra-detailed 3D sci-fi realistic animation featuring a charismatic Asian male teacher in his early 30s wearing sleek frameless smart glasses, dressed in a white-and-black high-tech educator jacket with glowing cyan trim, consistent character, Unreal Engine 5 render style, 8k",
+      "ref": null
+    },
+    {
+      "id": "studio",
+      "kind": "place",
+      "name": "สตูดิโอผลิตสื่อดิจิทัลโลกอนาคต (Futuristic Sci-Fi Media Lab)",
+      "role": "Environment Lock (ฉากสตูดิโอหลัก)",
+      "anchors": [
+        "ห้องสตูดิโอทรงโค้งไฮเทค พื้นมีวงแหวนไฟนีออนสีฟ้า (Curved sci-fi command studio with glowing cyan floor rings)",
+        "หน้าจออินเทอร์เฟซโฮโลแกรมสีฟ้าและสีทองลอยอยู่รอบตัว (Floating cyan and gold holographic UI panels)",
+        "ระยะชัดลึกตื้น (Shallow depth of field) เบลอฉากหลังเล็กน้อยเพื่อให้ตัวครูและซับไตเติลโดดเด่น"
+      ],
+      "prompt": "Inside an advanced curved sci-fi digital media studio with glowing neon cyan and gold holographic interfaces floating in mid-air, dark metallic architectural background with soft bokeh lights, cinematic volumetric lighting, Unreal Engine 5 render",
+      "ref": null
+    }
+  ],
+  "continuity": [
+    "ใช้ในฉากที่ 2, 3, 6, 8 เพื่อหลีกเลี่ยงการเปรียบเทียบโครงหน้าตรงๆ ระหว่างคลิปที่เจนแยกกัน",
+    "เห็นแผ่นหลัง/ไหล่และกรอบแว่นด้านข้างของครูผู้ชาย ชี้ไปยังกราฟิก 3D ขนาดใหญ่กลางจอ",
+    "ช่วยให้ตัดต่อเรียง 12 ฉากเข้าด้วยกันได้เนียนเหมือนรายการสารคดีเทคโนโลยีระดับมืออาชีพ"
+  ],
+  "glossary": [
+    {
+      "term": "Gemini Nano Banana 3",
+      "say": "เจ-มิ-ไน นา-โน บา-นา-น่า ทรี (หรือ สาม)",
+      "meaning": "ชื่อโมเดล AI เจเนอเรชันใหม่สำหรับการสร้างภาพและวิดีโอ 3D ความละเอียดสูง",
+      "tone": "ตื่นเต้น ชัดถ้อยชัดคำ เน้นจังหวะเปิดตัวให้จำง่าย",
+      "scenes": "ฉากที่ 1"
+    },
+    {
+      "term": "AI Generation",
+      "say": "เอ-ไอ เจ-เนอ-เร-ชัน",
+      "meaning": "ยุคหรือรุ่นของเทคโนโลยีปัญญาประดิษฐ์ขั้นสูง",
+      "tone": "หนักแน่น ทรงพลัง สื่อถึงการเปลี่ยนแปลงครั้งใหญ่",
+      "scenes": "ฉากที่ 2"
+    },
+    {
+      "term": "Photorealistic",
+      "say": "โฟ-โต-เรียล-ลิส-ติก",
+      "meaning": "ความสมจริงของแสงเงาและพื้นผิวเสมือนภาพถ่ายหรือเรนเดอร์ระดับภาพยนตร์",
+      "tone": "ออกเสียงคำควบกล้ำและตัวสะกดชัดเจน น่าเชื่อถือ",
+      "scenes": "ฉากที่ 3"
+    },
+    {
+      "term": "3D Animation",
+      "say": "ทรี-ดี แอ-นิ-เม-ชัน",
+      "meaning": "ภาพเคลื่อนไหวสามมิติที่มีมิติความลึกและการขยับตัวที่สมจริง",
+      "tone": "กระฉับกระเฉง ทันสมัย",
+      "scenes": "ฉากที่ 3"
+    },
+    {
+      "term": "Prompt / Text",
+      "say": "พรอมต์ / เท็กซ์",
+      "meaning": "คำสั่งข้อความที่ใช้สั่งการ AI และตัวอักษรที่เรนเดอร์ปรากฏภายในภาพ",
+      "tone": "เน้นเสียงให้ชัดเจนเพื่อให้นักศึกษาเข้าใจคำศัพท์พื้นฐานสำคัญ",
+      "scenes": "ฉากที่ 4"
+    },
+    {
+      "term": "Character Consistency",
+      "say": "คา-แรก-เตอร์ คอน-ซิส-เทน-ซี",
+      "meaning": "การควบคุมอัตลักษณ์และหน้าตาของตัวละครให้คงเดิมในทุกๆ ฉาก",
+      "tone": "น้ำเสียงชื่นชม ว้าว ชี้ให้เห็นจุดเด่นที่แก้ปัญหาของคนทำสื่อ",
+      "scenes": "ฉากที่ 5"
+    },
+    {
+      "term": "Sound Effects & Voice",
+      "say": "ซาวด์-เอฟ-เฟกต์ แอนด์ วอยซ์",
+      "meaning": "เสียงประกอบฉากและเสียงพูดของตัวละครที่สร้างพร้อมกับวิดีโอ",
+      "tone": "มีจังหวะจะโคน สอดรับกับเอฟเฟกต์เสียง",
+      "scenes": "ฉากที่ 6"
+    },
+    {
+      "term": "Digital Media",
+      "say": "ดิ-จิ-ทัล มี-เดีย",
+      "meaning": "สื่อดิจิทัลทุกแขนง เช่น วิดีโอสั้น แอนิเมชัน สื่อการสอน และโฆษณา",
+      "tone": "ชวนคิด ตั้งคำถามเพื่อดึงความสนใจของนักศึกษา",
+      "scenes": "ฉากที่ 7"
+    },
+    {
+      "term": "Storyboard & Visual Effects",
+      "say": "สตอ-รี-บอร์ด / วิ-ชวล-เอฟ-เฟกต์",
+      "meaning": "บอร์ดวางโครงเรื่องภาพ และเทคนิคพิเศษทางภาพ",
+      "tone": "เล่าเห็นภาพ กระตุ้นให้อยากทดลองทำโปรเจกต์",
+      "scenes": "ฉากที่ 8"
+    },
+    {
+      "term": "Generative AI",
+      "say": "เจ-เนอ-เร-ทีฟ เอ-ไอ",
+      "meaning": "AI เชิงสร้างสรรค์ที่ช่วยสร้างชิ้นงานใหม่จากคำสั่ง",
+      "tone": "มั่นใจ ชี้ให้เห็นประโยชน์ด้านการประหยัดเวลาทำงานจริง",
+      "scenes": "ฉากที่ 9"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "time": "0:00 - 0:05",
+      "camera": "Medium Shot (มุมหน้าตรงเปิดตัว)",
+      "shot": "face",
+      "visual": "ครูผู้ชายใส่แว่นสมาร์ตกลาส ยืนในสตูดิโอ Sci-Fi โบกมือเรียกหน้าจอโฮโลแกรมรูปภาพและวิดีโอให้ลอยขึ้นมารอบตัว",
+      "say": "สวัสดีครับนักศึกษาทุกคน! วันนี้เรามาทำความรู้จักกับ Gemini Nano Banana 3 กันครับ",
+      "sfx": "[เสียงเปิดระบบโฮโลแกรม วูบวาบ + ดนตรีอิเล็กทรอนิกส์ Sci-Fi จังหวะสนุกเริ่มขึ้น]",
+      "gfx": "กรอบซับไตเติลนีออนสีฟ้า-ทอง ขนาดใหญ่ พร้อมไอคอนเข็มทิศดิจิทัลหมุนมุมซ้าย",
+      "pronunciation": "Gemini Nano Banana 3 อ่านว่า เจ-มิ-ไน นา-โน บา-นา-น่า ทรี (หรือ สาม)",
+      "action": "He waves his hands enthusiastically as dazzling 3D holographic projections of AI-generated images and cinematic video reels materialize and orbit around him.",
+      "broll": "Close-up on glowing holographic media reels orbiting in mid-air as the teacher's hand with cyan-trimmed sleeve gestures to activate the interface.",
+      "cast": [
+        "teacher",
+        "studio"
+      ]
+    },
+    {
+      "id": "S02",
+      "time": "0:05 - 0:10",
+      "camera": "Medium Close-Up Zoom (ซูมเข้าหา AI Core)",
+      "shot": "broll",
+      "visual": "กล้องซูมเข้าที่หน้าจอโฮโลแกรมสีฟ้า-ทอง แสดงไอคอนสมองกล AI สว่างวาบข้างตัวครู",
+      "say": "โมเดล AI เจเนอเรชันใหม่ล่าสุด ที่จะเปลี่ยนโลกการสร้างภาพและวิดีโอไปตลอดกาล!",
+      "sfx": "[เสียงพลังงานคริสตัลสว่างวาบ + เสียง Digital Bass Drop หนักแน่น]",
+      "gfx": "ตัวอักษรคำว่า 'AI เจเนอเรชันใหม่ล่าสุด' ไฮไลต์สีทองเรืองแสงพร้อมละอองแสง Particle",
+      "pronunciation": "AI Generation อ่านว่า เอ-ไอ เจ-เนอ-เร-ชัน",
+      "action": "The camera smoothly zooms toward a glowing cyan and gold holographic AI core icon flashing with dynamic light particles beside him as he gestures proudly.",
+      "broll": "Macro close-up of a brilliant golden and cyan 3D holographic AI core icon pulsing with light particles, with the teacher in smart glasses softly visible in the background.",
+      "cast": [
+        "teacher",
+        "studio"
+      ]
+    },
+    {
+      "id": "S03",
+      "time": "0:10 - 0:15",
+      "camera": "Over-the-Shoulder (มุมข้ามไหล่ดูเลเยอร์ 3D)",
+      "shot": "broll",
+      "visual": "ครูขยับแว่นตาอัจฉริยะ ภาพโฮโลแกรมตรงหน้าแยกออกเป็นเลเยอร์ 3D ความละเอียดสูง (Wireframe ผสานเป็นภาพสมจริง)",
+      "say": "ถามว่ามีอะไรใหม่บ้าง? อย่างแรกเลยคือความสมจริงระดับ Photorealistic และ 3D Animation",
+      "sfx": "[เสียงสแกนเลเซอร์ผ่านแว่นตา + เสียงคลิกแยกเลเยอร์ 3 มิติ]",
+      "gfx": "ป้ายกำกับกราฟิกเด้งขึ้นสองฝั่ง: [Photorealistic 8K] และ [3D Realistic Animation]",
+      "pronunciation": "Photorealistic อ่านว่า โฟ-โต-เรียล-ลิส-ติก | 3D Animation อ่านว่า ทรี-ดี แอ-นิ-เม-ชัน",
+      "action": "He touches the side of his smart glasses, causing a floating hologram in front of him to expand into multi-layered 3D wireframe and photorealistic render passes.",
+      "broll": "Over-the-shoulder view past the teacher's smart glasses toward a floating 3D hologram splitting into wireframe mesh, lighting pass, and photorealistic 8k texture layers.",
+      "cast": [
+        "teacher",
+        "studio"
+      ]
+    },
+    {
+      "id": "S04",
+      "time": "0:15 - 0:20",
+      "camera": "Dynamic Orbit Shot (กล้องหมุนรอบตัวอักษร 3D)",
+      "shot": "face",
+      "visual": "ตัวอักษรภาษาไทยและอังกฤษลอยขึ้นมาเป็นกราฟิก 3D คมชัดรอบตัวครู แสดงการแปลงข้อความ Prompt เป็นภาพทันที",
+      "say": "แถมยังเข้าใจ Prompt ที่ซับซ้อน และเรนเดอร์ตัวอักษร Text ในภาพได้แม่นยำสุดๆ!",
+      "sfx": "[เสียงพิมพ์คีย์บอร์ดโฮโลแกรมรัวเร็ว + เสียงปิ๊งใสๆ เมื่อข้อความกลายเป็นภาพ]",
+      "gfx": "กล่องข้อความ Prompt เรืองแสง ขยายตัวอักษรคำว่า 'Prompt' และ 'Text' ด้วยสีเหลืองนีออน",
+      "pronunciation": "Prompt อ่านว่า พรอมต์ | Text อ่านว่า เท็กซ์",
+      "action": "Glowing 3D Thai and English typography floats crisply in mid-air around him as complex text prompts instantly morph into vivid 3D visual objects.",
+      "broll": "Close-up of a floating holographic prompt terminal typing glowing text that crystallizes into sharp 3D golden typography in mid-air.",
+      "cast": [
+        "teacher",
+        "studio"
+      ]
+    },
+    {
+      "id": "S05",
+      "time": "0:20 - 0:25",
+      "camera": "Medium Wide Shot (ครูผายมือไปที่โมเดลตัวละคร)",
+      "shot": "face",
+      "visual": "ครูผายมือไปที่โมเดลตัวละครแอนิเมชัน 3D หลายเฟรมที่เรียงต่อกันโดยมีใบหน้าและชุดเหมือนกันเป๊ะทุกเฟรม",
+      "say": "ที่เจ๋งมากคือ Character Consistency ล็อกหน้าตาตัวละครให้เหมือนเดิมได้ทุกฉาก",
+      "sfx": "[เสียงล็อกเป้าหมาย Target Locked ดิจิทัล + เสียงสไลด์การ์ดโฮโลแกรม]",
+      "gfx": "กรอบสแกนใบหน้าสีเขียว Emerald ล็อกคำว่า 'Character Consistency 100%'",
+      "pronunciation": "Character Consistency อ่านว่า คา-แรก-เตอร์ คอน-ซิส-เทน-ซี",
+      "action": "He gestures toward a floating sequence of five 3D character frames in mid-air, showing a digital lock icon connecting identical character faces across different poses.",
+      "broll": "Close-up of five floating holographic video frames displaying the exact same 3D character in different camera angles, linked by a glowing cyan consistency lock line.",
+      "cast": [
+        "teacher",
+        "studio"
+      ]
+    },
+    {
+      "id": "S06",
+      "time": "0:25 - 0:30",
+      "camera": "Close-Up B-Roll & Profile (คลื่นเสียงผสานเฟรมวิดีโอ)",
+      "shot": "broll",
+      "visual": "ภาพจำลองคลื่นเสียง Audio Wave สีทองและฟ้า พุ่งผสานเข้ากับไทม์ไลน์วิดีโอแบบไดนามิกต่อหน้าครู",
+      "say": "และสร้างวิดีโอพร้อมเสียงประกอบ Sound Effects และ Voice ได้ในขั้นตอนเดียว",
+      "sfx": "[เสียงคลื่นความถี่ซินธิไซเซอร์ + เสียงฟิ้วของเอฟเฟกต์ภาพยนตร์]",
+      "gfx": "กราฟิกคลื่นเสียง Equalizer ขยับตามจังหวะด้านล่างกรอบซับไตเติล",
+      "pronunciation": "Sound Effects อ่านว่า ซาวด์-เอฟ-เฟกต์ | Voice อ่านว่า วอยซ์",
+      "action": "Dynamic glowing golden audio waveforms and sound effect ripples weave directly into a floating 3D video timeline strip in front of the smiling teacher.",
+      "broll": "Side profile of the teacher with smart glasses watching vibrant 3D golden audio waveforms synchronize and merge into a floating holographic movie strip.",
+      "cast": [
+        "teacher",
+        "studio"
+      ]
+    },
+    {
+      "id": "S07",
+      "time": "0:30 - 0:35",
+      "camera": "Wide Studio Transformation (เปลี่ยนฉากเป็นโชว์เคสสื่อดิจิทัล)",
+      "shot": "face",
+      "visual": "สตูดิโอขยายกว้างขึ้น แสดงโปรเจกต์หนังสั้น แอนิเมชัน และสื่อโฆษณาดิจิทัลลอยเป็นแกลเลอรีรอบห้อง",
+      "say": "แล้วเราจะประยุกต์ใช้ผลิต Digital Media อะไรได้บ้าง? มาดูกันเลยครับ!",
+      "sfx": "[เสียงเปิดประตูมิติโฮโลแกรม + จังหวะดนตรีเร้าใจขึ้น]",
+      "gfx": "ป้ายหัวข้อใหญ่กลางจอ: 'การประยุกต์ใช้ผลิต Digital Media' พร้อมลูกศรชี้กระจายออก",
+      "pronunciation": "Digital Media อ่านว่า ดิ-จิ-ทัล มี-เดีย",
+      "action": "He spreads both arms wide as the sci-fi studio transforms into a grand holographic showcase gallery filled with floating short films, 3D posters, and commercial reels.",
+      "broll": "Wide cinematic shot of the sci-fi studio ceiling and walls lighting up with dozens of floating digital media showcases, short film screens, and 3D assets.",
+      "cast": [
+        "teacher",
+        "studio"
+      ]
+    },
+    {
+      "id": "S08",
+      "time": "0:35 - 0:40",
+      "camera": "Over-the-Shoulder (มองบอร์ด Storyboard กลายเป็นภาพเคลื่อนไหว)",
+      "shot": "broll",
+      "visual": "โฮโลแกรมแสดงแผ่น Storyboard ภาพร่างที่กำลังพุ่งออกมาเป็นฉากแอนิเมชัน 3D และ Visual Effects สุดล้ำ",
+      "say": "ไม่ว่าจะทำ Storyboard หนังสั้น สร้างคอนเทนต์โฆษณา หรือทำ Visual Effects สุดล้ำ",
+      "sfx": "[เสียงสเก็ตช์ภาพความเร็วสูง + เสียงระเบิดแสง VFX นีออน]",
+      "gfx": "ไอคอน 3 หมวดหมู่เด้งตามคำพูด: 🎬 Storyboard | 📢 โฆษณา | ✨ Visual Effects",
+      "pronunciation": "Storyboard อ่านว่า สตอ-รี-บอร์ด | Visual Effects อ่านว่า วิ-ชวล-เอฟ-เฟกต์",
+      "action": "He points at a floating holographic storyboard grid where 2D sketch panels leap forward and transform into animated 3D short film scenes with dazzling visual effects.",
+      "broll": "Over-the-shoulder shot focusing on a floating holographic storyboard where sketch frames come alive into full 3D sci-fi visual effects sequences.",
+      "cast": [
+        "teacher",
+        "studio"
+      ]
+    },
+    {
+      "id": "S09",
+      "time": "0:40 - 0:45",
+      "camera": "Tracking Medium Shot (ครูเดินไปข้างหน้าพร้อมโมเดลโลกอนาคต)",
+      "shot": "face",
+      "visual": "ครูเดินก้าวเข้ามาหาผู้ชมพร้อมชี้ไปที่นาฬิกาดิจิทัลโฮโลแกรมที่หมุนย้อนเวลาและโมเดลเมือง 3D ที่สร้างเสร็จในพริบตา",
+      "say": "ช่วยลดเวลาทำงานจากเป็นสัปดาห์ ให้เหลือแค่ไม่กี่นาทีด้วยพลังของ Generative AI",
+      "sfx": "[เสียงเข็มนาฬิกาหมุนเร็ว Time-lapse + เสียงติ๊งเมื่อเรนเดอร์เสร็จ 100%]",
+      "gfx": "แถบ Progress Bar วิ่งจาก 0% ไป 100% ในพริบตา พร้อมข้อความ 'Weeks ➔ Minutes'",
+      "pronunciation": "Generative AI อ่านว่า เจ-เนอ-เร-ทีฟ เอ-ไอ",
+      "action": "He steps forward confidently, pointing at a holographic fast-forwarding timer beside a 3D futuristic city model that assembles itself in seconds.",
+      "broll": "Close-up of a holographic production timer rapidly accelerating from weeks to minutes as a complete 3D animated scene renders to 100% completion.",
+      "cast": [
+        "teacher",
+        "studio"
+      ]
+    },
+    {
+      "id": "S10",
+      "time": "0:45 - 0:50",
+      "camera": "Low-Angle Hero Shot (มุมเสยเพิ่มพลังสร้างสรรค์)",
+      "shot": "face",
+      "visual": "แสงไฟนีออนในฉากสว่างไสว กราฟิกคำว่า Creativity Unlocked ลอยเด่นเป็นประกายสีทองเหนือศีรษะครู",
+      "say": "เปิดโอกาสให้พวกเราปลดปล่อยจินตนาการและความคิดสร้างสรรค์ได้แบบไร้ขีดจำกัด!",
+      "sfx": "[เสียงออร์เคสตราผสมซินธิไซเซอร์พุ่งขึ้นสู่จุดพีค + เสียงประกายดาวระยิบระยับ]",
+      "gfx": "เอฟเฟกต์ปีกแสงโฮโลแกรมและป้ายทอง 'CREATIVITY UNLOCKED' สว่างวาบ",
+      "pronunciation": "เน้นเสียงคำว่า 'ปลดปล่อยจินตนาการ' และ 'ไร้ขีดจำกัด' ให้ทรงพลัง",
+      "action": "Low-angle heroic shot as vibrant golden and cyan light streams upward around the teacher, illuminating a 3D holographic emblem reading 'CREATIVITY UNLOCKED'.",
+      "broll": "Sweeping low-angle view of glowing golden light streams and 3D creative icons soaring upward through the sci-fi studio.",
+      "cast": [
+        "teacher",
+        "studio"
+      ]
+    },
+    {
+      "id": "S11",
+      "time": "0:50 - 0:55",
+      "camera": "Medium Close-Up (ครูยิ้มอย่างมีพลังสบตากล้อง)",
+      "shot": "face",
+      "visual": "ครูผู้ชายใส่แว่นยิ้มอย่างอบอุ่นและมีพลัง มองตรงมาที่นักศึกษาด้วยแววตาตื่นเต้นและให้กำลังใจ",
+      "say": "เห็นไหมครับว่าการเรียนผลิตสื่อยุคใหม่ สนุก น่าตื่นเต้น และทำได้จริงขนาดไหน",
+      "sfx": "[ดนตรีบีตส์สดใสสร้างแรงบันดาลใจ + เสียงโฮโลแกรมหมุนคลอเบาๆ]",
+      "gfx": "กรอบซับไตเติลประดับไอคอนดาวเรืองแสง เน้นคำว่า 'สนุก น่าตื่นเต้น และทำได้จริง'",
+      "pronunciation": "น้ำเสียงอบอุ่น เป็นกันเอง ชวนให้นักศึกษาอยากเข้ามาลองทำจริง",
+      "action": "Medium close-up of the teacher smiling warmly and enthusiastically directly into the camera, his smart glasses reflecting soft cyan studio lights.",
+      "broll": "Cinematic portrait angle of the teacher gesturing welcomingly toward the viewer surrounded bycompleted 3D student project holograms.",
+      "cast": [
+        "teacher",
+        "studio"
+      ]
+    },
+    {
+      "id": "S12",
+      "time": "0:55 - 1:00",
+      "camera": "Finale Wide-to-Medium Shot (ครูยกนิ้วโป้งปิดท้ายพร้อมโลโก้คลาส)",
+      "shot": "face",
+      "visual": "ครูยกนิ้วโป้งให้กำลังใจนักศึกษา พร้อมหน้าจอโฮโลแกรมขนาดใหญ่ขึ้นข้อความต้อนรับเข้าสู่คลาสเรียนผลิตสื่อดิจิทัล",
+      "say": "พร้อมลุยสร้างผลงานชิ้นเอกในคลาสเรียนของเรากันหรือยังครับ? ไปเริ่มกันเลย!",
+      "sfx": "[เสียง Finale Impact สุดเท่ + เสียงปรบมือและเสียงซินธิไซเซอร์จบอย่างสวยงาม]",
+      "gfx": "ป้าย Call-to-Action ขนาดใหญ่: 'START CREATING NOW • GEMINI NANO BANANA 3'",
+      "pronunciation": "จบด้วยน้ำเสียงกระฉับกระเฉง ตื่นเต้น ชวนเริ่มลงมือทำทันที",
+      "action": "He gives an encouraging thumbs-up to the camera with a bright smile as a grand futuristic holographic banner lights up behind him to conclude the video.",
+      "broll": "Wide finale shot of the glowing sci-fi digital media studio as the teacher gives a thumbs-up surrounded by a brilliant holographic class emblem.",
+      "cast": [
+        "teacher",
+        "studio"
+      ]
+    }
+  ]
+}

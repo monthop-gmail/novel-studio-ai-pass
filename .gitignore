@@ -1,0 +1,21 @@
+# repo นี้เป็น public: เก็บเฉพาะ "ระบบ" (เว็บแอป, skill, เครื่องมือ, คู่มือ) และโปรเจกต์ตัวอย่างที่เผยแพร่ได้
+# งานจริง แชตที่ export, คลิปของนักเรียน และโปรเจกต์ที่ยังเผยแพร่ไม่ได้ เก็บแยกใน repo ส่วนตัว (.git-content)
+# ใช้แบบ allowlist: กันทุกอย่างไว้ก่อน แล้วเปิดเฉพาะไฟล์ที่ต้องการ
+/*
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/AI-RULES.md
+!/index.html
+!/app/
+!/skills/
+!/tools/
+!/docs/
+!/projects/
+/projects/*
+!/projects/scifi-teacher/
+__pycache__/
+*.pyc
+*.mp4
+*.webm
+*.mov

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0f19">
+  <title>AI Pass Studio — สตอรีบอร์ดและใบงานรายฉาก</title>
+  <link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">🎬</span>
+      <div>
+        <div class="app-name">AI Pass Studio</div>
+        <div class="project-title" id="projectTitle">กำลังโหลดโปรเจกต์…</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="btn btn-ghost" title="เปิดไฟล์ project.json จากเครื่อง ไฟล์ไม่ถูกส่งขึ้นที่ไหน">
+        📂 เปิด project.json
+        <input type="file" id="fileInput" accept=".json,application/json" hidden>
+      </label>
+      <button class="btn btn-ghost" id="modeBtn"></button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="scenes" class="active">🎞️ ฉาก</button>
+    <button data-tab="characters">🧑‍🏫 ตัวละครและฉากหลัก</button>
+    <button data-tab="glossary">🗣️ คำอ่าน</button>
+    <button data-tab="howto">📋 วิธีทำงาน</button>
+  </nav>
+
+  <main>
+    <div class="notice" id="notice" hidden></div>
+
+    <!-- ฉาก -->
+    <section class="view active" id="view-scenes">
+      <div class="strip" id="sceneStrip"></div>
+      <div class="scene-layout">
+        <article class="card" id="sceneCard"></article>
+        <aside class="card side" id="promptCard"></aside>
+      </div>
+      <div class="card table-card" id="tableCard">
+        <h3>ภาพรวมทุกฉาก</h3>
+        <div class="table-wrap"><table id="sceneTable"></table></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-characters"><div class="grid" id="charGrid"></div></section>
+
+    <section class="view" id="view-glossary">
+      <input class="search" id="glossarySearch" placeholder="ค้นคำ…">
+      <div class="table-wrap card"><table id="glossaryTable"></table></div>
+    </section>
+
+    <section class="view" id="view-howto"><div class="card prose" id="howto"></div></section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="app/app.js"></script>
+</body>
+</html>
