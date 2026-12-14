@@ -110,7 +110,7 @@ function textRule(scene, video) {
   const words = scene.text || [];
   if (!words.length) {
     return video
-      ? 'No text appears at any moment: holograms and screens show only icons, shapes, charts and pictures — no letters, numbers or characters of any language, no subtitles, no captions, no logos, no watermark.'
+      ? 'No text appears at any moment: any screens, signs, papers or surfaces show only shapes and pictures — no letters, numbers or characters of any language, no subtitles, no captions, no logos, no watermark.'
       : 'No text anywhere: holograms and screens show only icons, shapes, charts and pictures — no letters, numbers or characters of any language (Thai, English or invented), no subtitles, no logos, no watermark.';
   }
   const list = words.map((w) => `"${w}"`).join(', ');
@@ -160,7 +160,10 @@ function speechLines(scene, shot, hasPerson, speak, voice) {
   }
   if (!scene.say) return [quiet, SILENT];
   if (narrator) {
-    return [quiet, `Off-screen narrator voice-over says in Thai, word for word, unhurried, finishing before the shot ends: "${scene.say}"`, voice,
+    return [quiet,
+      'Spoken language: THAI (ภาษาไทย) only. Do not speak English or any other language, and do not make up words.',
+      `Off-screen narrator voice-over reads this Thai sentence exactly, word for word, clearly and unhurried, then stays silent until the shot ends: "${scene.say}"`,
+      scene.pronunciation ? `Pronunciation guide: ${scene.pronunciation}` : '', voice,
       'Audio: only the narrator\'s voice plus soft ambient sound effects. No other voices, no music with lyrics.'];
   }
   return [
