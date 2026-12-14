@@ -23,7 +23,11 @@ ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDe
 ap.add_argument("project")
 ap.add_argument("--clips", help="โฟลเดอร์คลิปรายฉาก (ค่าเริ่มต้น work/<id>/clips)")
 ap.add_argument("--pick", action="append", default=[], help="เลือกไฟล์ของฉากเอง เช่น S03=S03_veo_02.mp4")
-ap.add_argument("--tts", choices=["edge"])
+ap.add_argument("--tts", choices=["edge", "elevenlabs"],
+                help="elevenlabs = เสียงโคลนจาก ElevenLabs (อ่าน ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID จาก .env)")
+ap.add_argument("--el-model", default="eleven_v3", help="โมเดล ElevenLabs ที่รองรับภาษาไทย: eleven_v3 (ค่าเริ่มต้น), eleven_v4")
+ap.add_argument("--el-speed", type=float, default=1.0, help="ความเร็วเสียง ElevenLabs 0.7–1.2")
+ap.add_argument("--el-stability", type=float, default=0.5)
 ap.add_argument("--tts-voice", default="th-TH-NiwatNeural")
 ap.add_argument("--rate", default="-5%")
 ap.add_argument("--narration")
@@ -83,6 +87,37 @@ async def tts_one(text, out):
     os.remove(tmp)
 
 
+def load_env():
+    """อ่าน .env ของโปรเจกต์ (ไม่พิมพ์ค่าออกมา) ตัวแปรสภาพแวดล้อมจริงมีลำดับก่อน"""
+    env = {}
+    f = os.path.join(ROOT, ".env")
+    if os.path.exists(f):
+        for line in open(f, encoding="utf8"):
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                env[k.strip()] = v.strip().strip('"').strip("'")
+    env.update({k: v for k, v in os.environ.items() if k.startswith("ELEVENLABS_")})
+    return env
+
+
+def elevenlabs_one(text, wav, key, vid):
+    import json as _json, urllib.request, urllib.error
+    body = {"text": text, "model_id": A.el_model, "language_code": "th",
+            "voice_settings": {"stability": A.el_stability, "similarity_boost": 0.8, "speed": A.el_speed}}
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128",
+                                 data=_json.dumps(body).encode(), method="POST",
+                                 headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
+    try:
+        mp3 = urllib.request.urlopen(req, timeout=120).read()
+    except urllib.error.HTTPError as e:
+        sys.exit(f"ElevenLabs ตอบ {e.code}: {e.read()[:300].decode('utf8', 'replace')}")
+    tmp = wav + ".mp3"
+    open(tmp, "wb").write(mp3)
+    run(["ffmpeg", "-y", "-i", tmp, "-ar", str(SR), "-ac", "2", wav])
+    os.remove(tmp)
+
+
 def narration_per_scene():
     """คืน {sid: ไฟล์เสียง} หรือ {} ถ้าไม่ได้ใช้เสียงรายฉาก"""
     out = {}
@@ -98,6 +133,20 @@ def narration_per_scene():
             wav = os.path.join(WORK, f"tts_{key}.wav")
             if not os.path.exists(wav):
                 asyncio.run(tts_one(s["say"], wav))
+            out[s["id"]] = wav
+    elif A.tts == "elevenlabs":
+        env = load_env()
+        key, vid = env.get("ELEVENLABS_API_KEY"), A.tts_voice if A.tts_voice != "th-TH-NiwatNeural" else env.get("ELEVENLABS_VOICE_ID")
+        if not key or not vid:
+            sys.exit("--tts elevenlabs ต้องมี ELEVENLABS_API_KEY และ ELEVENLABS_VOICE_ID ใน .env (หรือ --tts-voice <voice_id>)")
+        for s in P["scenes"]:
+            if not s.get("say", "").strip():
+                continue
+            h = hashlib.sha1(repr((s["say"], vid, A.el_model, A.el_speed, A.el_stability)).encode()).hexdigest()[:12]
+            wav = os.path.join(WORK, f"el_{h}.wav")
+            if not os.path.exists(wav):
+                elevenlabs_one(s["say"], wav, key, vid)
+                print(f"  สังเคราะห์เสียง {s['id']} (ElevenLabs {A.el_model})")
             out[s["id"]] = wav
     elif A.narration and os.path.isdir(A.narration):
         for s in P["scenes"]:
