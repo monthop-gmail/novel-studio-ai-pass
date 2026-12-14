@@ -150,14 +150,15 @@ function videoPrompt(scene) {
 }
 
 // project.speaker: 'presenter' = ตัวละครพูดกับกล้อง (ค่าเริ่มต้น) · 'narrator' = ผู้บรรยายนอกจอ ตัวละครในภาพไม่พูด
+const SILENT = 'Audio: natural ambient sound only (wind, rustling leaves, distant birds or insects). Absolutely NO human voice of any kind: no speech in any language, no narration, no whispering, no humming, no singing, no music with lyrics.';
+
 function speechLines(scene, shot, hasPerson, speak, voice) {
   const narrator = project.speaker === 'narrator';
   const quiet = hasPerson ? 'People on screen do NOT speak: mouths closed, natural small movements only.' : '';
   if (!speak) {
-    return [narrator ? quiet : hasPerson ? 'The presenter does NOT speak: mouth closed or gently smiling, expressive hand gestures only (the Thai narration is added later in editing).' : '',
-      'Audio: soft ambient sound effects only, no voice, no dialogue, no music with lyrics.'];
+    return [narrator ? quiet : hasPerson ? 'The presenter does NOT speak: mouth closed or gently smiling, expressive hand gestures only (the Thai narration is added later in editing).' : '', SILENT];
   }
-  if (!scene.say) return [quiet, 'Audio: soft ambient sound effects only, no voice, no dialogue, no music with lyrics.'];
+  if (!scene.say) return [quiet, SILENT];
   if (narrator) {
     return [quiet, `Off-screen narrator voice-over says in Thai, word for word, unhurried, finishing before the shot ends: "${scene.say}"`, voice,
       'Audio: only the narrator\'s voice plus soft ambient sound effects. No other voices, no music with lyrics.'];

@@ -109,7 +109,8 @@ def narration_per_scene():
 
 
 # ------------------------------------------------------------------ ภาพรายฉาก
-def render_scene(src, out, sec, voice=False):
+def render_scene(src, out, sec, voice=False, silent=False):
+    """silent=True: ฉากที่ไม่มีบทพูด ไม่ใช้เสียงจากคลิป (Veo ชอบเติมเสียงพูดเองแม้สั่งให้เงียบ)"""
     """คลิปหนึ่งฉาก → ยาว sec วินาทีพอดี ขนาด W×H มีแทร็กเสียง (เสียงคลิปตาม --clip-audio หรือเงียบ)"""
     frames = max(int(round(sec * FPS)), 2)
     if src:
@@ -118,11 +119,11 @@ def render_scene(src, out, sec, voice=False):
         vf = (f"setpts={slow:.4f}*PTS,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
               f"crop={W}:{H},tpad=stop_mode=clone:stop_duration={sec:.2f},format=yuv420p")
         inp = ["-i", src]
-        if voice and has_audio(src):
+        if voice and has_audio(src) and not silent:
             # เสียงพูดของแต่ละคลิปดังไม่เท่ากัน ปรับทีละคลิปก่อน แล้วค่อยปรับรวมอีกรอบตอนท้าย
             af = f"loudnorm=I=-16:TP=-2:LRA=11,aresample={SR},aformat=channel_layouts=stereo,apad"
             amap = ["-map", "0:v", "-map", "0:a", "-af", af]
-        elif A.clip_audio > 0 and has_audio(src):
+        elif A.clip_audio > 0 and has_audio(src) and not silent:
             af = f"atempo={1 / slow:.4f},volume={A.clip_audio},apad,aresample={SR},aformat=channel_layouts=stereo"
             amap = ["-map", "0:v", "-map", "0:a", "-af", af]
         else:
@@ -205,7 +206,7 @@ def main():
         if A.voice == "clip" and clip:
             sec = min(probe(clip) or SEC, A.max_clip_sec)  # ฉากยาวเท่าคลิป ไม่ยืด ไม่ตัดเสียงพูด
         part = os.path.join(WORK, f"{sid}.mp4")
-        render_scene(clip, part, sec, voice=A.voice == "clip")
+        render_scene(clip, part, sec, voice=A.voice == "clip", silent=not s.get("say", "").strip())
         parts.append(part)
         if not clip:
             missing.append(sid)
