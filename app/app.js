@@ -143,17 +143,31 @@ function videoPrompt(scene) {
     `Animate the attached first-frame image into a ${veoSec()}-second shot. Keep every character, costume and the setting exactly as in the image.`,
     `Camera: ${scene.camera || ''}.`,
     `Action: ${shot === 'broll' ? scene.broll : scene.action}`,
-    !hasPerson ? '' : !speak
-      ? 'The presenter does NOT speak: mouth closed or gently smiling, expressive hand gestures only (the Thai narration is added later in editing).'
-      : shot === 'broll'
-        ? `Voice-over (the presenter, off-screen) says in Thai, word for word: "${scene.say}"`
-        : `The presenter looks at the camera and says in Thai, word for word, with natural lip-sync, finishing the sentence before the shot ends: "${scene.say}"`,
-    speak && hasPerson ? voice : '',
-    speak ? 'Audio: only the presenter\'s voice plus soft ambient sound effects. No other voices, no music with lyrics.'
-          : 'Audio: soft ambient sound effects only, no voice, no dialogue, no music with lyrics.',
+    ...speechLines(scene, shot, hasPerson, speak, voice),
     textRule(scene, true),
     `Style: ${project.style}.`
   ].filter(Boolean).join('\n');
+}
+
+// project.speaker: 'presenter' = ตัวละครพูดกับกล้อง (ค่าเริ่มต้น) · 'narrator' = ผู้บรรยายนอกจอ ตัวละครในภาพไม่พูด
+function speechLines(scene, shot, hasPerson, speak, voice) {
+  const narrator = project.speaker === 'narrator';
+  const quiet = hasPerson ? 'People on screen do NOT speak: mouths closed, natural small movements only.' : '';
+  if (!speak) {
+    return [narrator ? quiet : hasPerson ? 'The presenter does NOT speak: mouth closed or gently smiling, expressive hand gestures only (the Thai narration is added later in editing).' : '',
+      'Audio: soft ambient sound effects only, no voice, no dialogue, no music with lyrics.'];
+  }
+  if (!scene.say) return [quiet, 'Audio: soft ambient sound effects only, no voice, no dialogue, no music with lyrics.'];
+  if (narrator) {
+    return [quiet, `Off-screen narrator voice-over says in Thai, word for word, unhurried, finishing before the shot ends: "${scene.say}"`, voice,
+      'Audio: only the narrator\'s voice plus soft ambient sound effects. No other voices, no music with lyrics.'];
+  }
+  return [
+    !hasPerson ? '' : shot === 'broll'
+      ? `Voice-over (the presenter, off-screen) says in Thai, word for word: "${scene.say}"`
+      : `The presenter looks at the camera and says in Thai, word for word, with natural lip-sync, finishing the sentence before the shot ends: "${scene.say}"`,
+    hasPerson ? voice : '',
+    'Audio: only the presenter\'s voice plus soft ambient sound effects. No other voices, no music with lyrics.'];
 }
 
 function refSheetPrompt(c) {
@@ -206,6 +220,7 @@ function renderScene() {
     el('div', { class: 'field' }, el('div', { class: 'k' }, 'บทบรรยาย / ซับไตเติล'), el('div', { class: 'say' }, s.say || ''),
       dur > sec ? el('div', { class: 'warn-line' }, `⚠️ อ่านจริงราว ${dur} วินาที ยาวกว่าฉาก ${sec} วินาที — ตอนรวมคลิปฉากนี้จะถูกยืดตามเสียง หรือตัดบทให้สั้นลง`) : null),
     s.pronunciation ? field('คำอ่าน', s.pronunciation) : null,
+    s.onscreen ? field('ข้อความบนจอ (ใส่ตอนรวม ไม่อ่านออกเสียง)', s.onscreen) : null,
     s.text && s.text.length ? field('ตัวหนังสือที่ให้มีในภาพ (ฉากนี้เท่านั้น)', s.text.join(' · ')) : null,
     field('เสียงประกอบ (SFX)', s.sfx),
     s.gfx ? field('กราฟิกตอนตัดต่อ', s.gfx) : null,
@@ -222,7 +237,7 @@ function renderScene() {
       el('button', { class: shot === 'broll' ? 'on' : '', onclick: () => { shotOverride[s.id] = 'broll'; renderScene(); } }, '🎥 B-roll / ข้ามไหล่')),
     el('div', { class: 'toggle' },
       el('button', { class: audioMode() === 'narration' ? 'on' : '', onclick: () => setAudio('narration') }, '🔇 ครูไม่พูด (เสียงบรรยายใส่ทีหลัง)'),
-      el('button', { class: audioMode() === 'veo' ? 'on' : '', onclick: () => setAudio('veo') }, '🗣️ ครูพูดเอง (เสียง Veo)')),
+      el('button', { class: audioMode() === 'veo' ? 'on' : '', onclick: () => setAudio('veo') }, project.speaker === 'narrator' ? '🗣️ เสียงผู้บรรยายจาก Veo' : '🗣️ ครูพูดเอง (เสียง Veo)')),
     audioMode() === 'veo' ? el('div', { class: 'warn-line' }, 'Veo แนบเสียงต้นแบบไม่ได้ เสียงแต่ละคลิปจะคล้ายกันจากคำบรรยายเสียงเท่านั้น ถ้าเสียงต่างมาก ให้สร้างใหม่แล้วเลือกคลิปที่เสียงใกล้คลิปแรกที่สุด') : null,
     el('ol', { class: 'steps' },
       el('li', {}, 'ภาพต้นแบบตัวละคร: ',
@@ -237,7 +252,9 @@ function renderScene() {
     el('div', { class: 'check' }, el('div', { class: 'k field' }, 'เช็กก่อนส่ง'),
       ['หน้า ทรงผม แว่น และชุด ตรงกับภาพต้นแบบ',
        s.text && s.text.length ? `ตัวหนังสือสะกดถูก มีแค่ ${s.text.join(' · ')} ไม่มีคำอื่นหรือตัวอักษรมั่ว` : 'ไม่มีตัวหนังสือ ซับ หรือลายน้ำในวิดีโอ',
-       audioMode() === 'veo' ? 'ครูพูดครบประโยค เสียงคล้ายคลิปของฉากก่อน ๆ' : 'ตัวละครไม่ได้พูด (เสียงบรรยายใส่ทีหลัง)',
+       audioMode() !== 'veo' ? 'ตัวละครไม่ได้พูด (เสียงบรรยายใส่ทีหลัง)'
+         : project.speaker === 'narrator' ? 'เสียงผู้บรรยายพูดครบประโยค เสียงคล้ายคลิปของฉากก่อน ๆ ตัวละครในภาพไม่พูด'
+         : 'ครูพูดครบประโยค เสียงคล้ายคลิปของฉากก่อน ๆ',
        'ยาวอย่างน้อย ' + veoSec() + ' วินาที', 'ตั้งชื่อไฟล์ถูกต้อง']
         .map((t) => el('label', {}, el('input', { type: 'checkbox' }), ' ' + t))));
 }

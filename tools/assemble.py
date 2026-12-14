@@ -91,6 +91,8 @@ def narration_per_scene():
         except ImportError:
             sys.exit("--tts edge ต้องติดตั้ง edge-tts ก่อน: pip install edge-tts")
         for s in P["scenes"]:
+            if not s.get("say", "").strip():
+                continue  # ฉากที่ไม่มีบทบรรยาย เช่น hook ที่มีแต่ข้อความบนจอ
             key = hashlib.sha1(repr((s["say"], A.tts_voice, A.rate)).encode()).hexdigest()[:12]
             wav = os.path.join(WORK, f"tts_{key}.wav")
             if not os.path.exists(wav):
@@ -164,18 +166,22 @@ def sub_events(text, start, end, maxlen):
     return ev
 
 
-def write_ass(path, events, cards):
+def write_ass(path, events, cards, tops=()):
     vertical = H > W
     size, mv, maxlen = (64, 520, 22) if vertical else (60, 70, 40)
     L = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "", "[V4+ Styles]",
          "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
          "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
          f"Style: Sub,Sarabun SemiBold,{size},&H00FFFFFF,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,4,2,2,80,80,{mv},1",
+         f"Style: Top,Sarabun Bold,{size + 14},&H00FFFFFF,&H000000FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,5,2,8,80,80,{int(H * (0.16 if vertical else 0.08))},1",
          "Style: Card,Sarabun SemiBold,60,&H00C0C0C0,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,80,80,0,1",
          "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     for s, e, text in events:
         for a, b, t in sub_events(text, s, e, maxlen):
             L.append(f"Dialogue: 0,{ts(a)},{ts(b)},Sub,,0,0,0,,{t}")
+    for s, e, text in tops:
+        lines = split_lines(text.replace("{", "(").replace("}", ")"), maxlen - 6)[:3]
+        L.append(f"Dialogue: 2,{ts(s)},{ts(e)},Top,,0,0,0,," + "\\N".join(lines))
     for s, e, text in cards:
         L.append(f"Dialogue: 1,{ts(s)},{ts(e)},Card,,0,0,0,,{text}")
     open(path, "w", encoding="utf-8").write("\n".join(L) + "\n")
@@ -187,14 +193,15 @@ def main():
         sys.exit("--voice clip ใช้คู่กับ --tts หรือ --narration ไม่ได้ (เลือกเสียงอย่างใดอย่างหนึ่ง)")
     voices = narration_per_scene()
     single = A.narration if A.narration and os.path.isfile(A.narration) else None
-    parts, events, cards, t = [], [], [], 0.0
+    parts, events, cards, tops, t = [], [], [], [], 0.0
     missing = []
     print(f"{PID}: {len(P['scenes'])} ฉาก · {W}×{H} · คลิปจาก {os.path.relpath(CLIPS, ROOT)}")
     for s in P["scenes"]:
         sid = s["id"]
         clip = find_clip(sid)
         vdur = probe(voices[sid]) if sid in voices else 0
-        sec = max(SEC, vdur + 0.6) if voices else SEC
+        base = float(s.get("sec", SEC))  # ฉากกำหนดความยาวเองได้ เช่น hook 3 วินาที
+        sec = max(base, vdur + 0.6) if voices else base
         if A.voice == "clip" and clip:
             sec = min(probe(clip) or SEC, A.max_clip_sec)  # ฉากยาวเท่าคลิป ไม่ยืด ไม่ตัดเสียงพูด
         part = os.path.join(WORK, f"{sid}.mp4")
@@ -203,6 +210,8 @@ def main():
         if not clip:
             missing.append(sid)
             cards.append((t, t + sec, f"{sid} — ยังไม่มีคลิป"))
+        if s.get("onscreen") and not A.no_subs:
+            tops.append((t + 0.1, t + sec - 0.1, s["onscreen"]))
         say = s.get("say", "")
         if say and not A.no_subs:
             events.append((t + 0.2, t + max(vdur + 0.3, sec - 0.15), say) if vdur else (t + 0.1, t + sec - 0.1, say))
@@ -232,9 +241,9 @@ def main():
                 f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SR},aformat=channel_layouts=stereo[a]")
 
     vf = "null"
-    if events or cards:
+    if events or cards or tops:
         ass = os.path.join(WORK, "subs.ass")
-        write_ass(ass, events, cards)
+        write_ass(ass, events, cards, tops)
         if not os.path.isdir(A.fonts):
             sys.exit(f"ไม่พบโฟลเดอร์ฟอนต์ {A.fonts} — รัน tools/get_fonts.sh หรือใส่ --fonts")
         vf = f"ass={ass}:fontsdir={A.fonts}"
