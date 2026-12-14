@@ -31,6 +31,7 @@ ap.add_argument("--voice", choices=["clip"], help="clip = ใช้เสีย�
 ap.add_argument("--max-clip-sec", type=float, default=10.0)
 ap.add_argument("--clip-audio", type=float, default=0.0, help="ความดังเสียงจากคลิป 0–1 (ค่าเริ่มต้น 0 = ปิด)")
 ap.add_argument("--no-subs", action="store_true")
+ap.add_argument("--no-closing", action="store_true", help="ไม่ใส่การ์ดปิดท้ายจาก project.closing")
 ap.add_argument("--fonts", default=os.path.join(ROOT, ".work", "fonts"))
 ap.add_argument("--out")
 A = ap.parse_args()
@@ -218,6 +219,27 @@ def main():
             events.append((t + 0.2, t + max(vdur + 0.3, sec - 0.15), say) if vdur else (t + 0.1, t + sec - 0.1, say))
         print(f"  {sid} {sec:5.1f}s  {os.path.basename(clip) if clip else '(ยังไม่มีคลิป)'}{'  เสียง %.1fs' % vdur if vdur else ''}")
         s["_start"], s["_len"] = t, sec
+        t += sec
+    cl = P.get("closing") or {}
+    if (cl.get("onscreen") or cl.get("question")) and not A.no_closing:
+        # การ์ดปิดท้าย: ภาพสุดท้ายของคลิปสุดท้ายค้างไว้ + ข้อความ (ไม่มีเสียงพูด)
+        sec = float(cl.get("sec", 4))
+        part = os.path.join(WORK, "closing.mp4")
+        last = parts[-1] if parts else None
+        lastframe = os.path.join(WORK, "closing.png")
+        if last:
+            run(["ffmpeg", "-y", "-sseof", "-0.2", "-i", last, "-frames:v", "1", "-vf", "eq=brightness=-0.25", lastframe])
+            run(["ffmpeg", "-y", "-loop", "1", "-i", lastframe, "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=stereo",
+                 "-map", "0:v", "-map", "1:a", "-vf", f"fps={FPS},format=yuv420p", "-t", f"{sec:.3f}",
+                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-r", str(FPS), "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-ac", "2", part])
+        else:
+            render_scene(None, part, sec)
+        parts.append(part)
+        if cl.get("onscreen"):
+            tops.append((t + 0.1, t + sec, cl["onscreen"]))
+        if cl.get("question"):
+            cards.append((t + 0.4, t + sec, cl["question"]))
+        print(f"  ปิดท้าย {sec:4.1f}s")
         t += sec
     total = t
 
