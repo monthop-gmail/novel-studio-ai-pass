@@ -25,7 +25,7 @@ ap.add_argument("--clips", help="โฟลเดอร์คลิปราย�
 ap.add_argument("--pick", action="append", default=[], help="เลือกไฟล์ของฉากเอง เช่น S03=S03_veo_02.mp4")
 ap.add_argument("--tts", choices=["edge", "elevenlabs"],
                 help="elevenlabs = เสียงโคลนจาก ElevenLabs (อ่าน ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID จาก .env)")
-ap.add_argument("--el-model", default="eleven_v3", help="โมเดล ElevenLabs ที่รองรับภาษาไทย: eleven_v3 (ค่าเริ่มต้น), eleven_v4")
+ap.add_argument("--el-model", default="eleven_v4", help="โมเดล ElevenLabs ที่รองรับภาษาไทย: eleven_v4 (ค่าเริ่มต้น), eleven_v4_turbo, eleven_v3")
 ap.add_argument("--el-speed", type=float, default=1.0, help="ความเร็วเสียง ElevenLabs 0.7–1.2")
 ap.add_argument("--el-stability", type=float, default=0.5)
 ap.add_argument("--tts-voice", default="th-TH-NiwatNeural")
