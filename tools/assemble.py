@@ -11,6 +11,7 @@
   --tts edge          เสียงสังเคราะห์ชั่วคราวรายฉาก (ต้องมี pip install edge-tts) ฉากยืดตามความยาวเสียง
   --narration DIR     โฟลเดอร์ไฟล์เสียงรายฉาก S01.wav/.mp3/.m4a … ฉากยืดตามความยาวเสียง
   --narration FILE    ไฟล์เสียงเดียวทั้งเรื่อง วางตั้งแต่วินาทีแรก ฉากยาวคงที่ตาม scene_sec
+  --voice clip        ใช้เสียงพูดจากคลิปเอง (Veo ที่ให้ครูพูด) ฉากยาวเท่าคลิป ปรับความดังทุกคลิปให้เท่ากัน
   (ไม่ใส่)            ไม่มีเสียงบรรยาย มีแต่ซับ
 
 ฟอนต์ซับ: Sarabun ใน --fonts (ค่าเริ่มต้น .work/fonts) ดู tools/get_fonts.sh
@@ -26,6 +27,8 @@ ap.add_argument("--tts", choices=["edge"])
 ap.add_argument("--tts-voice", default="th-TH-NiwatNeural")
 ap.add_argument("--rate", default="-5%")
 ap.add_argument("--narration")
+ap.add_argument("--voice", choices=["clip"], help="clip = ใช้เสียงพูดจากคลิป Veo แทนเสียงบรรยาย")
+ap.add_argument("--max-clip-sec", type=float, default=10.0)
 ap.add_argument("--clip-audio", type=float, default=0.0, help="ความดังเสียงจากคลิป 0–1 (ค่าเริ่มต้น 0 = ปิด)")
 ap.add_argument("--no-subs", action="store_true")
 ap.add_argument("--fonts", default=os.path.join(ROOT, ".work", "fonts"))
@@ -104,7 +107,7 @@ def narration_per_scene():
 
 
 # ------------------------------------------------------------------ ภาพรายฉาก
-def render_scene(src, out, sec):
+def render_scene(src, out, sec, voice=False):
     """คลิปหนึ่งฉาก → ยาว sec วินาทีพอดี ขนาด W×H มีแทร็กเสียง (เสียงคลิปตาม --clip-audio หรือเงียบ)"""
     frames = max(int(round(sec * FPS)), 2)
     if src:
@@ -113,7 +116,11 @@ def render_scene(src, out, sec):
         vf = (f"setpts={slow:.4f}*PTS,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
               f"crop={W}:{H},tpad=stop_mode=clone:stop_duration={sec:.2f},format=yuv420p")
         inp = ["-i", src]
-        if A.clip_audio > 0 and has_audio(src):
+        if voice and has_audio(src):
+            # เสียงพูดของแต่ละคลิปดังไม่เท่ากัน ปรับทีละคลิปก่อน แล้วค่อยปรับรวมอีกรอบตอนท้าย
+            af = f"loudnorm=I=-16:TP=-2:LRA=11,aresample={SR},aformat=channel_layouts=stereo,apad"
+            amap = ["-map", "0:v", "-map", "0:a", "-af", af]
+        elif A.clip_audio > 0 and has_audio(src):
             af = f"atempo={1 / slow:.4f},volume={A.clip_audio},apad,aresample={SR},aformat=channel_layouts=stereo"
             amap = ["-map", "0:v", "-map", "0:a", "-af", af]
         else:
@@ -176,6 +183,8 @@ def write_ass(path, events, cards):
 
 # ------------------------------------------------------------------ main
 def main():
+    if A.voice == "clip" and (A.tts or A.narration):
+        sys.exit("--voice clip ใช้คู่กับ --tts หรือ --narration ไม่ได้ (เลือกเสียงอย่างใดอย่างหนึ่ง)")
     voices = narration_per_scene()
     single = A.narration if A.narration and os.path.isfile(A.narration) else None
     parts, events, cards, t = [], [], [], 0.0
@@ -186,8 +195,10 @@ def main():
         clip = find_clip(sid)
         vdur = probe(voices[sid]) if sid in voices else 0
         sec = max(SEC, vdur + 0.6) if voices else SEC
+        if A.voice == "clip" and clip:
+            sec = min(probe(clip) or SEC, A.max_clip_sec)  # ฉากยาวเท่าคลิป ไม่ยืด ไม่ตัดเสียงพูด
         part = os.path.join(WORK, f"{sid}.mp4")
-        render_scene(clip, part, sec)
+        render_scene(clip, part, sec, voice=A.voice == "clip")
         parts.append(part)
         if not clip:
             missing.append(sid)

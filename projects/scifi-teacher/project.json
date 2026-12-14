@@ -7,6 +7,8 @@
   "scene_sec": 5,
   "language": "th",
   "style": "3D sci-fi realistic animation, Unreal Engine 5 render style, photorealistic 3D character animation, cinematic lighting, shallow depth of field, vibrant cyan and gold neon accents, 8k resolution",
+  "audio": "narration",
+  "voice": "Thai male teacher in his early 30s, warm and energetic, medium-low pitch, clear standard Central Thai pronunciation, friendly and confident, moderate speaking speed",
   "characters": [
     {
       "id": "teacher",
@@ -175,8 +177,8 @@
       "sfx": "[เสียงพิมพ์คีย์บอร์ดโฮโลแกรมรัวเร็ว + เสียงปิ๊งใสๆ เมื่อข้อความกลายเป็นภาพ]",
       "gfx": "กล่องข้อความ Prompt เรืองแสง ขยายตัวอักษรคำว่า 'Prompt' และ 'Text' ด้วยสีเหลืองนีออน",
       "pronunciation": "Prompt อ่านว่า พรอมต์ | Text อ่านว่า เท็กซ์",
-      "action": "Glowing 3D Thai and English typography floats crisply in mid-air around him as complex text prompts instantly morph into vivid 3D visual objects.",
-      "broll": "Close-up of a floating holographic prompt terminal typing glowing text that crystallizes into sharp 3D golden typography in mid-air.",
+      "action": "Glowing abstract 3D symbols and icon shapes float in mid-air around him and instantly morph into vivid 3D visual objects (a city, a robot, a flower), showing that complex prompts become pictures.",
+      "broll": "Close-up of a floating holographic panel where glowing abstract shapes and icons assemble themselves into a detailed 3D object, the teacher's hand guiding it.",
       "cast": [
         "teacher",
         "studio"

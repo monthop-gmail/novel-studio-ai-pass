@@ -98,6 +98,10 @@ function setStatus(sid, v) { localStorage.setItem(statusKey(sid), v); renderStri
 // ---------- prompt
 const byId = (id) => (project.characters || []).find((c) => c.id === id);
 const castOf = (scene) => (scene.cast || []).map(byId).filter(Boolean);
+// เสียง: 'narration' = ครูไม่พูด ใส่เสียงบรรยายชุดเดียวตอนรวม (ค่าเริ่มต้น) · 'veo' = ครูพูดเองในคลิป ใช้เสียงจาก Veo ตอนรวม
+// อยู่ใน URL (?audio=veo) เพื่อให้ลิงก์ใบงานที่ส่งให้นักเรียนพกโหมดไปด้วย
+const audioMode = () => params.get('audio') || project.audio || 'narration';
+const veoSec = () => (audioMode() === 'veo' ? 8 : project.scene_sec || 5);
 const shotOf = (scene) => shotOverride[scene.id] || scene.shot || 'face';
 const refUrl = (c) => (c && c.ref ? (/^(https?:|\/)/.test(c.ref) ? c.ref : project._base + c.ref) : null);
 
@@ -106,7 +110,7 @@ function framePrompt(scene) {
   const places = castOf(scene).filter((c) => c.kind === 'place');
   const shot = shotOf(scene);
   return [
-    `Create ONE still image, aspect ratio ${project.aspect || '16:9'}. This is the first frame of a ${project.scene_sec || 5}-second video shot.`,
+    `Create ONE still image, aspect ratio ${project.aspect || '16:9'}. This is the first frame of a ${veoSec()}-second video shot.`,
     `Shot: ${scene.camera || ''}.`,
     shot === 'broll' ? scene.broll : scene.action,
     ...people.map((c) => `${c.name}: ${c.prompt}`),
@@ -120,12 +124,20 @@ function framePrompt(scene) {
 function videoPrompt(scene) {
   const shot = shotOf(scene);
   const hasPerson = castOf(scene).some((c) => c.kind !== 'place');
+  const speak = audioMode() === 'veo';
+  const voice = project.voice ? `Voice: ${project.voice}. Use exactly this same voice in every shot.` : '';
   return [
-    `Animate the attached first-frame image into a ${project.scene_sec || 5}-second shot. Keep every character, costume and the setting exactly as in the image.`,
+    `Animate the attached first-frame image into a ${veoSec()}-second shot. Keep every character, costume and the setting exactly as in the image.`,
     `Camera: ${scene.camera || ''}.`,
     `Action: ${shot === 'broll' ? scene.broll : scene.action}`,
-    hasPerson ? 'The presenter does NOT speak: mouth closed or gently smiling, expressive hand gestures only (the Thai narration is added later in editing).' : '',
-    'Audio: soft ambient sound effects only, no voice, no dialogue, no music with lyrics.',
+    !hasPerson ? '' : !speak
+      ? 'The presenter does NOT speak: mouth closed or gently smiling, expressive hand gestures only (the Thai narration is added later in editing).'
+      : shot === 'broll'
+        ? `Voice-over (the presenter, off-screen) says in Thai, word for word: "${scene.say}"`
+        : `The presenter looks at the camera and says in Thai, word for word, with natural lip-sync, finishing the sentence before the shot ends: "${scene.say}"`,
+    speak && hasPerson ? voice : '',
+    speak ? 'Audio: only the presenter\'s voice plus soft ambient sound effects. No other voices, no music with lyrics.'
+          : 'Audio: soft ambient sound effects only, no voice, no dialogue, no music with lyrics.',
     'No text appears at any moment: holograms and screens show only icons, shapes, charts and pictures — no letters, numbers or characters of any language, no subtitles, no captions, no logos, no watermark.',
     `Style: ${project.style}.`
   ].filter(Boolean).join('\n');
@@ -168,7 +180,7 @@ function renderScene() {
   const s = project.scenes[current];
   const shot = shotOf(s);
   const dur = sayDuration(s);
-  const sec = project.scene_sec || 5;
+  const sec = veoSec();
   const vertical = /^9:16/.test(project.aspect || '');
 
   const card = $('sceneCard'); card.innerHTML = '';
@@ -194,6 +206,10 @@ function renderScene() {
     el('div', { class: 'toggle' },
       el('button', { class: shot === 'face' ? 'on' : '', onclick: () => { shotOverride[s.id] = 'face'; renderScene(); } }, '🙂 เห็นหน้า'),
       el('button', { class: shot === 'broll' ? 'on' : '', onclick: () => { shotOverride[s.id] = 'broll'; renderScene(); } }, '🎥 B-roll / ข้ามไหล่')),
+    el('div', { class: 'toggle' },
+      el('button', { class: audioMode() === 'narration' ? 'on' : '', onclick: () => setAudio('narration') }, '🔇 ครูไม่พูด (เสียงบรรยายใส่ทีหลัง)'),
+      el('button', { class: audioMode() === 'veo' ? 'on' : '', onclick: () => setAudio('veo') }, '🗣️ ครูพูดเอง (เสียง Veo)')),
+    audioMode() === 'veo' ? el('div', { class: 'warn-line' }, 'Veo แนบเสียงต้นแบบไม่ได้ เสียงแต่ละคลิปจะคล้ายกันจากคำบรรยายเสียงเท่านั้น ถ้าเสียงต่างมาก ให้สร้างใหม่แล้วเลือกคลิปที่เสียงใกล้คลิปแรกที่สุด') : null,
     el('ol', { class: 'steps' },
       el('li', {}, 'ภาพต้นแบบตัวละคร: ',
         refs.length && refs.every((c) => c.ref)
@@ -205,8 +221,15 @@ function renderScene() {
     promptBox('① ภาพเฟรมแรก (Nano Banana)', framePrompt(s), 'prompt ภาพ', fileName(s, 'nanobanana')),
     promptBox('② วิดีโอ (Veo)', videoPrompt(s), 'prompt วิดีโอ', fileName(s, 'veo')),
     el('div', { class: 'check' }, el('div', { class: 'k field' }, 'เช็กก่อนส่ง'),
-      ['หน้า ทรงผม แว่น และชุด ตรงกับภาพต้นแบบ', 'ไม่มีตัวหนังสือ ซับ หรือลายน้ำในวิดีโอ', 'ตัวละครไม่ได้พูด (เสียงบรรยายใส่ทีหลัง)', 'ยาวอย่างน้อย ' + sec + ' วินาที', 'ตั้งชื่อไฟล์ถูกต้อง']
+      ['หน้า ทรงผม แว่น และชุด ตรงกับภาพต้นแบบ', 'ไม่มีตัวหนังสือ ซับ หรือลายน้ำในวิดีโอ',
+       audioMode() === 'veo' ? 'ครูพูดครบประโยค เสียงคล้ายคลิปของฉากก่อน ๆ' : 'ตัวละครไม่ได้พูด (เสียงบรรยายใส่ทีหลัง)',
+       'ยาวอย่างน้อย ' + veoSec() + ' วินาที', 'ตั้งชื่อไฟล์ถูกต้อง']
         .map((t) => el('label', {}, el('input', { type: 'checkbox' }), ' ' + t))));
+}
+
+function setAudio(v) {
+  if (v === (project.audio || 'narration')) params.delete('audio'); else params.set('audio', v);
+  history.replaceState(null, '', '?' + params); renderScene();
 }
 
 function field(k, v) { return v ? el('div', { class: 'field' }, el('div', { class: 'k' }, k), el('div', { class: 'v' }, v)) : null; }
@@ -222,6 +245,7 @@ function studentLink(s) {
   const u = new URL(location.href);
   u.search = ''; if (params.get('p')) u.searchParams.set('p', params.get('p'));
   u.searchParams.set('student', '1'); u.searchParams.set('scene', s.id);
+  if (params.get('audio')) u.searchParams.set('audio', params.get('audio'));
   return u.toString();
 }
 
