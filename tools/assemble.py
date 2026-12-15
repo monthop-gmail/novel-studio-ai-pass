@@ -301,7 +301,10 @@ def main():
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined])
 
     # เสียงบรรยาย: วางแต่ละฉากที่จุดเริ่มฉาก + 0.2 วินาที หรือไฟล์เดียวตั้งแต่ 0
-    inputs, filt, labels = ["-i", joined], [], ["[0:a]"]
+    # เสียงของไฟล์ต่อ (joined) มีช่องว่างเล็ก ๆ ทุกรอยต่อฉาก (แทร็กเสียงแต่ละฉากสั้นกว่าภาพราว 0.9 วินาที)
+    # ต้องเติมช่องว่างด้วยความเงียบตามเวลาจริง ไม่อย่างนั้นเสียงรวมจะสั้นกว่าวิดีโอ และเสียงบรรยายท้ายคลิปจะหาย
+    inputs, labels = ["-i", joined], ["[base]"]
+    filt = [f"[0:a]aresample={SR}:async=1:first_pts=0,aformat=channel_layouts=stereo,apad=whole_dur={total:.3f}[base]"]
     if voices:
         for i, s in enumerate(x for x in P["scenes"] if x["id"] in voices):
             inputs += ["-i", voices[s["id"]]]
@@ -312,7 +315,7 @@ def main():
         inputs += ["-i", single]
         filt.append(f"[1:a]aresample={SR},aformat=channel_layouts=stereo[n0]")
         labels.append("[n0]")
-    filt.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0:duration=first,"
+    filt.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0:duration=first,atrim=end={total:.3f},"
                 f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SR},aformat=channel_layouts=stereo[a]")
 
     vf = "null"
