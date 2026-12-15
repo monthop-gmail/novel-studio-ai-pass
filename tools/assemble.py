@@ -252,7 +252,7 @@ def main():
     print(f"{PID}: {len(P['scenes'])} ฉาก · {W}×{H} · คลิปจาก {os.path.relpath(CLIPS, ROOT)}")
     for s in P["scenes"]:
         sid = s["id"]
-        clip = find_clip(sid)
+        clip = find_clip(s.get("reuse", sid))  # reuse: ฉากที่ใช้คลิปของฉากอื่นซ้ำ
         vdur = probe(voices[sid]) if sid in voices else 0
         base = float(s.get("sec", SEC))  # ฉากกำหนดความยาวเองได้ เช่น hook 3 วินาที
         sec = max(base, vdur + 0.6) if voices else base
@@ -266,7 +266,7 @@ def main():
             cards.append((t, t + sec, f"{sid} — ยังไม่มีคลิป"))
         if s.get("onscreen") and not A.no_subs:
             tops.append((t + 0.1, t + sec - 0.1, s["onscreen"]))
-        say = s.get("say", "")
+        say = s.get("sub") or s.get("say", "")  # sub: ข้อความซับที่ต่างจากคำอ่าน เช่น ตัวเลข
         if say and not A.no_subs:
             events.append((t + 0.2, t + max(vdur + 0.3, sec - 0.15), say) if vdur else (t + 0.1, t + sec - 0.1, say))
         print(f"  {sid} {sec:5.1f}s  {os.path.basename(clip) if clip else '(ยังไม่มีคลิป)'}{'  เสียง %.1fs' % vdur if vdur else ''}")

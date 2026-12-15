@@ -100,7 +100,7 @@ const byId = (id) => (project.characters || []).find((c) => c.id === id);
 const castOf = (scene) => (scene.cast || []).map(byId).filter(Boolean);
 // เสียง: 'narration' = ครูไม่พูด ใส่เสียงบรรยายชุดเดียวตอนรวม (ค่าเริ่มต้น) · 'veo' = ครูพูดเองในคลิป ใช้เสียงจาก Veo ตอนรวม
 // อยู่ใน URL (?audio=veo) เพื่อให้ลิงก์ใบงานที่ส่งให้นักเรียนพกโหมดไปด้วย
-const audioMode = () => params.get('audio') || project.audio || 'narration';
+const audioMode = () => (project.audio_lock ? project.audio || 'narration' : params.get('audio') || project.audio || 'narration');
 const veoSec = () => (audioMode() === 'veo' ? 8 : project.scene_sec || 5);
 const shotOf = (scene) => shotOverride[scene.id] || scene.shot || 'face';
 const refUrl = (c) => (c && c.ref ? (/^(https?:|\/)/.test(c.ref) ? c.ref : project._base + c.ref) : null);
@@ -131,6 +131,7 @@ function framePrompt(scene) {
     people.some((c) => c.ref) ? 'Use the attached reference image(s): keep the face, hairstyle, facial hair, accessories and costume exactly the same as the reference.' : '',
     places.some((c) => c.ref) ? 'Use the attached setting reference image: keep the same buildings, materials, props and atmosphere (the camera angle may change).' : '',
     `Style: ${project.style}.`,
+    ...(project.rules || []),
     textRule(scene, false)
   ].filter(Boolean).join('\n');
 }
@@ -146,6 +147,7 @@ function videoPrompt(scene) {
     `Action: ${shot === 'broll' ? scene.broll : scene.action}`,
     ...speechLines(scene, shot, hasPerson, speak, voice),
     textRule(scene, true),
+    ...(project.rules || []),
     `Style: ${project.style}.`
   ].filter(Boolean).join('\n');
 }
@@ -180,7 +182,8 @@ function refSheetPrompt(c) {
   return [
     `Create a character reference sheet, aspect ratio 16:9, plain neutral studio background.`,
     `${c.name}: ${c.prompt}`,
-    'Show the same person three times side by side: front view, three-quarter view, side profile. Full upper body, even lighting, sharp details of face, hair, facial hair, accessories and costume.',
+    c.sheet || 'Show the same person three times side by side: front view, three-quarter view, side profile. Full upper body, even lighting, sharp details of face, hair, facial hair, accessories and costume.',
+    ...(project.rules || []),
     `Style: ${project.style}.`,
     'No text, no labels, no logos.'
   ].join('\n');
@@ -226,6 +229,7 @@ function renderScene() {
     el('div', { class: 'field' }, el('div', { class: 'k' }, 'บทบรรยาย / ซับไตเติล'), el('div', { class: 'say' }, s.say || ''),
       dur > sec ? el('div', { class: 'warn-line' }, `⚠️ อ่านจริงราว ${dur} วินาที ยาวกว่าฉาก ${sec} วินาที — ตอนรวมคลิปฉากนี้จะถูกยืดตามเสียง หรือตัดบทให้สั้นลง`) : null),
     s.pronunciation ? field('คำอ่าน', s.pronunciation) : null,
+    s.reuse ? el('div', { class: 'warn-line' }, `ฉากนี้ใช้คลิปของ ${s.reuse} ซ้ำ ไม่ต้องทำภาพหรือวิดีโอใหม่`) : null,
     s.onscreen ? field('ข้อความบนจอ (ใส่ตอนรวม ไม่อ่านออกเสียง)', s.onscreen) : null,
     s.text && s.text.length ? field('ตัวหนังสือที่ให้มีในภาพ (ฉากนี้เท่านั้น)', s.text.join(' · ')) : null,
     field('เสียงประกอบ (SFX)', s.sfx),
@@ -241,7 +245,7 @@ function renderScene() {
     el('div', { class: 'toggle' },
       el('button', { class: shot === 'face' ? 'on' : '', onclick: () => { shotOverride[s.id] = 'face'; renderScene(); } }, '🙂 เห็นหน้า'),
       el('button', { class: shot === 'broll' ? 'on' : '', onclick: () => { shotOverride[s.id] = 'broll'; renderScene(); } }, '🎥 B-roll / ข้ามไหล่')),
-    el('div', { class: 'toggle' },
+    project.audio_lock ? null : el('div', { class: 'toggle' },
       el('button', { class: audioMode() === 'narration' ? 'on' : '', onclick: () => setAudio('narration') }, project.speaker === 'narrator' ? '🔇 ตัวละครไม่พูด (เสียงบรรยายใส่ทีหลัง)' : '🔇 ครูไม่พูด (เสียงบรรยายใส่ทีหลัง)'),
       el('button', { class: audioMode() === 'veo' ? 'on' : '', onclick: () => setAudio('veo') }, project.speaker === 'narrator' ? '🗣️ เสียงผู้บรรยายจาก Veo' : '🗣️ ครูพูดเอง (เสียง Veo)')),
     audioMode() === 'veo' ? el('div', { class: 'warn-line' }, 'Veo แนบเสียงต้นแบบไม่ได้ เสียงแต่ละคลิปจะคล้ายกันจากคำบรรยายเสียงเท่านั้น ถ้าเสียงต่างมาก ให้สร้างใหม่แล้วเลือกคลิปที่เสียงใกล้คลิปแรกที่สุด') : null,
