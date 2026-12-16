@@ -25,6 +25,8 @@ ap.add_argument("--clips", help="โฟลเดอร์คลิปราย�
 ap.add_argument("--pick", action="append", default=[], help="เลือกไฟล์ของฉากเอง เช่น S03=S03_veo_02.mp4")
 ap.add_argument("--tts", choices=["edge", "elevenlabs"],
                 help="elevenlabs = เสียงโคลนจาก ElevenLabs (อ่าน ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID จาก .env)")
+ap.add_argument("--el-voice-var", default="ELEVENLABS_VOICE_ID",
+                help="ชื่อตัวแปรใน .env ที่เก็บ voice_id เช่น ELEVENLABS_VOICE_ID_FEMALE (เก็บหลายเสียงไว้ใน .env แล้วเลือกตอนรัน)")
 ap.add_argument("--el-model", default="eleven_v4", help="โมเดล ElevenLabs ที่รองรับภาษาไทย: eleven_v4 (ค่าเริ่มต้น), eleven_v4_turbo, eleven_v3")
 ap.add_argument("--el-speed", type=float, default=1.0, help="ความเร็วเสียง ElevenLabs 0.7–1.2")
 ap.add_argument("--el-stability", type=float, default=0.5)
@@ -136,9 +138,9 @@ def narration_per_scene():
             out[s["id"]] = wav
     elif A.tts == "elevenlabs":
         env = load_env()
-        key, vid = env.get("ELEVENLABS_API_KEY"), A.tts_voice if A.tts_voice != "th-TH-NiwatNeural" else env.get("ELEVENLABS_VOICE_ID")
+        key, vid = env.get("ELEVENLABS_API_KEY"), A.tts_voice if A.tts_voice != "th-TH-NiwatNeural" else env.get(A.el_voice_var)
         if not key or not vid:
-            sys.exit("--tts elevenlabs ต้องมี ELEVENLABS_API_KEY และ ELEVENLABS_VOICE_ID ใน .env (หรือ --tts-voice <voice_id>)")
+            sys.exit(f"--tts elevenlabs ต้องมี ELEVENLABS_API_KEY และ {A.el_voice_var} ใน .env (หรือ --tts-voice <voice_id>)")
         for s in P["scenes"]:
             if not s.get("say", "").strip():
                 continue
